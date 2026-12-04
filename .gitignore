@@ -42,3 +42,6 @@ next-env.d.ts
 
 # visual smoke-test output
 /shots
+
+.vercel
+.env*

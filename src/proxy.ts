@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { caseStudies } from "@/content/case-studies";
 import { publishedCvVariants } from "@/content/types";
+import { workPageSlugs } from "@/content/work-pages";
 
 const locales = ["en", "ar"];
 
@@ -13,7 +13,7 @@ function preferredLocale(request: NextRequest) {
 // Streaming pages commit a 200 before notFound() can run, so unknown slugs are
 // turned into real 404s here, before rendering starts.
 const known: Record<string, Set<string>> = {
-  work: new Set(Object.keys(caseStudies)),
+  work: new Set(workPageSlugs),
   cv: new Set<string>(publishedCvVariants),
 };
 

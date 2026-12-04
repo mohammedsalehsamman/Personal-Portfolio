@@ -2,8 +2,9 @@ import Image from "next/image";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { shapeIndex } from "@/lib/scene-state";
-import { clientSites } from "@/lib/site";
+import { clientSites, hasWorkPage, liveLabel, workHref } from "@/lib/site";
 import { Arrow, BrowserFrame, Chips } from "@/components/ui/Frames";
+import { TransitionLink } from "@/components/site/TransitionLink";
 
 export function ClientSites({ lang }: { lang: Locale }) {
   return (
@@ -17,11 +18,11 @@ export function ClientSites({ lang }: { lang: Locale }) {
         </h2>
         <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-8">
           {clientSites.map((p, i) => {
-            const host = new URL(p.live!).host;
-            const img = p.images?.[0];
-            return (
-              <article key={p.slug} data-reveal data-delay={i * 0.12} className="group">
-                <a href={p.live} target="_blank" rel="noopener" data-tilt data-cursor-label={lang === "ar" ? "زيارة" : "Visit"} className="tilt-card block" aria-label={`${p.name[lang]} — ${ui.clients.visit[lang]}`}>
+            // the frame opens the screenshots page when there is one, else the live site
+            const host = liveLabel(p);
+            const img = p.images?.find((x) => x.frame === "browser") ?? p.images?.[0];
+            const page = hasWorkPage(p.slug);
+            const frame = (
                   <BrowserFrame url={host}>
                     {img && (
                       <Image
@@ -33,16 +34,29 @@ export function ClientSites({ lang }: { lang: Locale }) {
                       />
                     )}
                   </BrowserFrame>
-                </a>
+            );
+            return (
+              <article key={p.slug} data-reveal data-delay={i * 0.12} className="group">
+                {page ? (
+                  <TransitionLink href={workHref(lang, p.slug)} data-tilt data-cursor-label={lang === "ar" ? "افتح" : "Open"} className="tilt-card block" aria-label={`${p.name[lang]} — ${ui.clients.view[lang]}`}>
+                    {frame}
+                  </TransitionLink>
+                ) : (
+                  <a href={p.live} target="_blank" rel="noopener" data-tilt data-cursor-label={lang === "ar" ? "زيارة" : "Visit"} className="tilt-card block" aria-label={`${p.name[lang]} — ${ui.clients.visit[lang]}`}>
+                    {frame}
+                  </a>
+                )}
                 <div className="mt-6 flex items-start justify-between gap-6">
                   <div>
                     <h3 className="font-display text-2xl font-bold sm:text-3xl">{p.name[lang]}</h3>
                     <p className="mt-2 text-fg/70">{p.tagline[lang]}</p>
                     {p.role && <p className="mt-1 text-sm text-muted">{p.role[lang]}</p>}
                   </div>
-                  <a href={p.live} target="_blank" rel="noopener" className="link-accent group/link shrink-0 text-sm whitespace-nowrap">
-                    {host} <Arrow external />
-                  </a>
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noopener" className="link-accent group/link shrink-0 text-sm whitespace-nowrap">
+                      {host} <Arrow external />
+                    </a>
+                  )}
                 </div>
                 <Chips items={p.stack} className="mt-4" />
               </article>

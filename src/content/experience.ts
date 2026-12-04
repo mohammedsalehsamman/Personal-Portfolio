@@ -97,7 +97,7 @@ export const experience: Experience[] = [
     org: { en: "Direct Ways Travel & Tourism (UAE)", ar: "Direct Ways للسفر والسياحة (الإمارات)" },
     period: { en: "2026", ar: "2026" },
     cvOrder: { backend: 3, ai: 3 },
-    links: [{ label: { en: "directways.ae", ar: "directways.ae" }, href: "https://directways.ae" }],
+    links: [{ label: { en: "direct-ways.vercel.app", ar: "direct-ways.vercel.app" }, href: "https://direct-ways.vercel.app" }],
     bullets: [
       {
         cv: ["ai", "backend"],

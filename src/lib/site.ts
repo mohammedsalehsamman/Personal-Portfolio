@@ -1,9 +1,17 @@
 import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
+import { workPageSlugs } from "@/content/work-pages";
 import type { Locale, Project } from "@/content/types";
 import { shapeIndex, type ShapeName } from "./scene-state";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mssportfolio.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mss--portfolio.vercel.app").replace(/\/$/, "");
+
+/** Short label for a project's live link: host without "www.", plus the path when there is one (t.me/bot). */
+export const liveLabel = (p: Pick<Project, "live" | "slug">) => {
+  if (!p.live) return p.slug;
+  const u = new URL(p.live);
+  return u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, "");
+};
 
 /** Only the Backend Engineer CV is published. */
 export const cvFiles = [
@@ -31,7 +39,7 @@ export const moreWork = projects
   .filter((p) => !p.client && !flagshipSlugs.has(p.slug))
   .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99));
 
-/** Shape shown behind each case study, matching its home chapter where there is one. */
+/** Shape shown behind each work page, matching its home chapter where there is one. */
 const caseShape: Record<string, ShapeName> = {
   "belle-biens": "bloom",
   "momentum-signal-system": "candles",
@@ -39,13 +47,19 @@ const caseShape: Record<string, ShapeName> = {
   "multi-chain-wallet": "chain",
   "telecom-churn": "knot",
   "sheda-online": "neural",
+  spacecraft: "globe",
+  "building-3d": "graph",
+  label: "bloom",
+  nextrade: "candles",
 };
 
-export const caseStudySlugs = Object.keys(caseStudies);
+/** Every project with a /work page: a written case study, or at least screenshots. */
+export { workPageSlugs };
 export const hasCaseStudy = (slug: string) => slug in caseStudies;
+export const hasWorkPage = (slug: string) => workPageSlugs.includes(slug);
 export const caseStudyShape = (slug: string) => shapeIndex(caseShape[slug] ?? "neural");
 
 export const workHref = (lang: Locale, slug: string) => `/${lang}/work/${slug}`;
 
-/** Case studies in home order, used for "next project". */
-export const caseOrder = [...flagship.map((f) => f.project.slug), ...moreWork.map((p) => p.slug)].filter(hasCaseStudy);
+/** Work pages in home order, used for "next project". */
+export const caseOrder = [...flagship.map((f) => f.project.slug), ...clientSites.map((p) => p.slug), ...moreWork.map((p) => p.slug)].filter(hasWorkPage);

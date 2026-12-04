@@ -1,8 +1,8 @@
 import { ui } from "@/content/ui";
 import type { Locale, Project } from "@/content/types";
 import { shapeIndex, type ShapeName } from "@/lib/scene-state";
-import { workHref } from "@/lib/site";
-import { Arrow, Chips } from "@/components/ui/Frames";
+import { liveLabel, workHref } from "@/lib/site";
+import { Arrow, Chips, FramedImage } from "@/components/ui/Frames";
 import { TransitionLink } from "@/components/site/TransitionLink";
 
 export function ProjectChapter({
@@ -22,6 +22,7 @@ export function ProjectChapter({
   lang: Locale;
   id?: string;
 }) {
+  const shot = p.images?.[0];
   return (
     <section id={id} data-shape={shapeIndex(shape)} data-offset={offset} data-dim={1} className="relative flex min-h-[150vh] items-center py-32">
       <div className="container-x w-full">
@@ -59,6 +60,11 @@ export function ProjectChapter({
           <div data-reveal>
             <Chips items={p.stack.slice(0, 7)} className="mt-8" />
           </div>
+          {shot && (
+            <div data-reveal className={`mt-10 ${shot.frame === "phone" ? "w-[min(220px,60vw)]" : "w-full"}`}>
+              <FramedImage image={shot} lang={lang} url={liveLabel(p)} />
+            </div>
+          )}
           <div data-reveal className="mt-10">
             <TransitionLink href={workHref(lang, p.slug)} className="btn group" data-magnetic data-cursor-label={lang === "ar" ? "افتح" : "Open"}>
               {ui.chapter.readCase[lang]} <Arrow />

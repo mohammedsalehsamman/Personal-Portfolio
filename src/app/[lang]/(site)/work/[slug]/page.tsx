@@ -4,8 +4,9 @@ import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
 import { isLocale } from "@/content/types";
-import { caseOrder, caseStudyShape, caseStudySlugs, workHref } from "@/lib/site";
-import { Arrow, Chips, FramedImage } from "@/components/ui/Frames";
+import { caseOrder, caseStudyShape, hasWorkPage, liveLabel, workHref, workPageSlugs } from "@/lib/site";
+import { Arrow, Chips } from "@/components/ui/Frames";
+import { Gallery } from "@/components/ui/Gallery";
 import { Motion } from "@/components/site/Motion";
 import { SceneDirector } from "@/components/site/SceneDirector";
 import { TransitionLink } from "@/components/site/TransitionLink";
@@ -13,7 +14,7 @@ import { TransitionLink } from "@/components/site/TransitionLink";
 export const instant = false;
 
 export function generateStaticParams() {
-  return caseStudySlugs.map((slug) => ({ slug }));
+  return workPageSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
@@ -30,12 +31,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
 export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/[slug]">) {
   const { lang, slug } = await params;
   const p = projects.find((x) => x.slug === slug);
+  // a written case study is optional: projects with only screenshots get the header, highlights and gallery
   const cs = caseStudies[slug];
-  if (!isLocale(lang) || !p || !cs) notFound();
+  if (!isLocale(lang) || !p || !hasWorkPage(slug)) notFound();
+  const highlights = p.bullets.map((b) => b.text[lang]);
 
   const nextSlug = caseOrder[(caseOrder.indexOf(slug) + 1) % caseOrder.length];
   const next = projects.find((x) => x.slug === nextSlug)!;
-  const host = p.live ? new URL(p.live).host : p.slug;
+  const host = liveLabel(p);
 
   return (
     <article>
@@ -86,6 +89,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         </section>
       )}
 
+      {cs && (
+      <>
       <section className="container-x grid gap-8 py-28 md:grid-cols-[14rem_1fr] md:gap-16">
         <p data-reveal className="eyebrow md:sticky md:top-32 md:self-start">
           {ui.work.problem[lang]}
@@ -131,19 +136,30 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
           ))}
         </div>
       </section>
+      </>
+      )}
+
+      {!cs && highlights.length > 0 && (
+        <section className="container-x grid gap-8 py-28 md:grid-cols-[14rem_1fr] md:gap-16">
+          <p data-reveal className="eyebrow md:sticky md:top-32 md:self-start">
+            {ui.work.highlights[lang]}
+          </p>
+          <ul className="max-w-3xl space-y-6">
+            {highlights.map((h) => (
+              <li key={h} data-reveal className="border-s-2 border-accent/50 ps-5 text-lg leading-relaxed text-fg/80">
+                {h}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {p.images && p.images.length > 0 && (
-        <section className="container-x py-12">
+        <section className={`container-x ${cs || highlights.length ? "py-12" : "py-28"}`}>
           <p data-reveal className="eyebrow">
             {ui.work.gallery[lang]}
           </p>
-          <div className="mt-10 flex flex-wrap items-end justify-center gap-8 md:justify-start">
-            {p.images.map((img, i) => (
-              <div key={img.src} data-reveal data-delay={i * 0.12} data-speed={i % 2 ? 0.08 : 0} className={img.frame === "browser" ? "w-full md:w-[calc(50%-1rem)]" : "w-[min(270px,80vw)]"}>
-                <FramedImage image={img} lang={lang} url={host} />
-              </div>
-            ))}
-          </div>
+          <Gallery images={p.images} lang={lang} url={host} />
         </section>
       )}
 

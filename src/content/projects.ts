@@ -22,15 +22,19 @@ export const projects: Project[] = [
       { value: "36", label: { en: "database tables", ar: "جدولاً" } },
     ],
     images: [
-      { src: "/work/belle-biens/screen-home.png", frame: "phone", alt: { en: "Belle Biens app home screen in Arabic", ar: "الشاشة الرئيسية لتطبيق Belle Biens" } },
-      { src: "/work/belle-biens/screen-dsg1.png", frame: "phone", alt: { en: "Bouquet designer, step 1 of 4", ar: "مصمّم الباقات، الخطوة 1 من 4" } },
-      { src: "/work/belle-biens/preview_luxury-100-stems-three-colors.png", frame: "plain", alt: { en: "Rendered 100-stem bouquet preview from the shared layout engine", ar: "معاينة باقة من 100 وردة ناتجة عن محرك التنسيق المشترك" } },
+      { src: "/work/belle-biens/screen-home.webp", frame: "phone", alt: { en: "Belle Biens app home screen in Arabic", ar: "الشاشة الرئيسية لتطبيق Belle Biens" } },
+      { src: "/work/belle-biens/screen-dsg1.webp", frame: "phone", alt: { en: "Bouquet designer, step 1 of 4", ar: "مصمّم الباقات، الخطوة 1 من 4" } },
+      { src: "/work/belle-biens/screen-pbouquet.webp", frame: "phone", alt: { en: "Bouquet product page with a link into the designer", ar: "صفحة باقة جاهزة مع زر لتخصيصها في المصمّم" } },
+      { src: "/work/belle-biens/screen-checkout.webp", frame: "phone", alt: { en: "Checkout with delivery slot and payment choice", ar: "إتمام الطلب مع اختيار موعد التوصيل وطريقة الدفع" } },
+      { src: "/work/belle-biens/screen-track.webp", frame: "phone", alt: { en: "Order tracking screen", ar: "شاشة تتبّع الطلب" } },
+      { src: "/work/belle-biens/preview_luxury-100-stems-three-colors.webp", frame: "plain", alt: { en: "Rendered 100-stem bouquet preview from the shared layout engine", ar: "معاينة باقة من 100 وردة ناتجة عن محرك التنسيق المشترك" } },
     ],
     cvOrder: {},
     bullets: [],
   },
   {
     slug: "aspu-insight",
+    live: "https://www.aspuinsight.duckdns.org",
     kind: "graduation",
     featured: 3,
     name: { en: "ASPU Insight", ar: "ASPU Insight" },
@@ -59,6 +63,12 @@ export const projects: Project[] = [
       { value: "10", label: { en: "model experiments", ar: "تجربة تدريب" } },
     ],
     links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("aspu-insight") }],
+    images: [
+      { src: "/work/aspu-insight/home.webp", frame: "browser", alt: { en: "ASPU Insight journal home page", ar: "الصفحة الرئيسية لمجلة ASPU Insight" } },
+      { src: "/work/aspu-insight/admin.webp", frame: "browser", alt: { en: "Admin dashboard with users and papers by status", ar: "لوحة الإدارة: المستخدمون والأبحاث حسب الحالة" } },
+      { src: "/work/aspu-insight/editor.webp", frame: "browser", alt: { en: "Editor workspace with papers awaiting review", ar: "مساحة المحرّر مع الأبحاث بانتظار التحكيم" } },
+      { src: "/work/aspu-insight/home-mobile.webp", frame: "phone", alt: { en: "Home page on a phone", ar: "الصفحة الرئيسية على الجوال" } },
+    ],
     cvOrder: { ai: 1, backend: 1 },
     bullets: [
       {
@@ -134,6 +144,11 @@ export const projects: Project[] = [
       { value: "~450", label: { en: "backend tests", ar: "اختبار للنظام الخلفي" } },
     ],
     links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("momentum-signal-system-backend") }],
+    images: [
+      { src: "/work/momentum-signal-system/landing.webp", frame: "browser", alt: { en: "Momentum Signal System landing page with a sample XAU/USD signal card", ar: "الصفحة الرئيسية مع بطاقة إشارة تجريبية للذهب" } },
+      { src: "/work/momentum-signal-system/landing-2.webp", frame: "browser", alt: { en: "Feature overview: signals, risk management, MT5 sync", ar: "نظرة على الميزات: الإشارات وإدارة المخاطر والربط مع MT5" } },
+      { src: "/work/momentum-signal-system/mt5-docs.webp", frame: "browser", alt: { en: "MT5 integration documentation page", ar: "صفحة توثيق الربط مع MetaTrader 5" } },
+    ],
     cvOrder: { ai: 2, backend: 2 },
     bullets: [
       {
@@ -196,6 +211,12 @@ export const projects: Project[] = [
       { value: "7,043", label: { en: "customers", ar: "عميل" } },
     ],
     links: [{ label: { en: "GitHub", ar: "GitHub" }, href: "https://github.com/Mohammedsamman18/telecom-churn-prediction" }],
+    images: [
+      { src: "/work/telecom-churn/f1-comparison.webp", frame: "browser", alt: { en: "F1, recall, precision and ROC-AUC for 10 models, with and without SMOTE", ar: "مقارنة F1 وRecall وPrecision وROC-AUC لـ 10 نماذج مع SMOTE وبدونه" } },
+      { src: "/work/telecom-churn/roc-curves.webp", frame: "browser", alt: { en: "ROC curves of the compared models", ar: "منحنيات ROC للنماذج المقارنة" } },
+      { src: "/work/telecom-churn/shap-summary.webp", frame: "plain", alt: { en: "SHAP summary of the features that drive churn", ar: "ملخص SHAP للميزات المؤثرة في التسرّب" } },
+      { src: "/work/telecom-churn/segments.webp", frame: "browser", alt: { en: "Customer segments by tenure and monthly charges", ar: "شرائح العملاء حسب مدة الاشتراك والفاتورة الشهرية" } },
+    ],
     cvOrder: { ai: 3 },
     bullets: [
       {
@@ -216,6 +237,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aspu-it-bot",
+    live: "https://t.me/MSS_ASPUIT_bot",
     featured: 5,
     name: { en: "ASPU IT Bot", ar: "بوت ASPU IT" },
     tagline: {
@@ -226,6 +248,11 @@ export const projects: Project[] = [
     stack: ["Python", "aiogram 3", "SQLAlchemy (async)", "APScheduler", "Google Drive API", "Docker", "pytest"],
     metrics: [],
     links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("ASPU_IT_BOT") }],
+    images: [
+      { src: "/work/aspu-it-bot/latest.webp", frame: "plain", alt: { en: "Latest uploads: lectures synced from Google Drive, with paging", ar: "آخر الإضافات: محاضرات متزامنة من Google Drive مقسّمة على صفحات" } },
+      { src: "/work/aspu-it-bot/subjects.webp", frame: "plain", alt: { en: "Pick a year, choose your subjects, check upcoming exams", ar: "اختيار السنة الدراسية والمواد ومتابعة الامتحانات القادمة" } },
+      { src: "/work/aspu-it-bot/admin.webp", frame: "plain", alt: { en: "Admin panel: join requests, contributions, exams, broadcast, Drive sync, backup", ar: "لوحة الإدارة: طلبات الانضمام والمساهمات والامتحانات والإذاعة ومزامنة Drive والنسخ الاحتياطي" } },
+    ],
     cvOrder: { backend: 3 },
     cvOneLine: {
       cv: ["ai"],
@@ -265,6 +292,7 @@ export const projects: Project[] = [
       { value: "8", label: { en: "chains incl. TRON", ar: "شبكات منها TRON" } },
       { value: "13", label: { en: "screens", ar: "شاشة" } },
     ],
+    images: [{ src: "/work/multi-chain-wallet/start.webp", frame: "phone", alt: { en: "Wallet welcome screen: create or import a wallet", ar: "شاشة البداية: إنشاء محفظة أو استيراد محفظة" } }],
     cvOrder: {},
     cvOneLine: {
       cv: ["ai", "backend"],
@@ -277,6 +305,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sheda-online",
+    live: "https://sheda-online.vercel.app",
     featured: 7,
     name: { en: "Sheda Online", ar: "شدّة أونلاين" },
     tagline: {
@@ -285,7 +314,14 @@ export const projects: Project[] = [
     },
     period: "2025",
     stack: ["React", "TypeScript", "Supabase Realtime", "Deno Edge Functions", "PostgreSQL RLS", "Tailwind"],
-    metrics: [],
+    metrics: [{ value: "4", label: { en: "bot difficulty levels", ar: "مستويات للاعب الآلي" } }],
+    links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("sheda-online") }],
+    images: [
+      { src: "/work/sheda-online/table.webp", frame: "browser", alt: { en: "Game table against three bots", ar: "طاولة اللعب ضد ثلاثة لاعبين آليين" } },
+      { src: "/work/sheda-online/home.webp", frame: "browser", alt: { en: "Home screen: play solo or online with friends", ar: "الشاشة الرئيسية: لعب فردي أو أونلاين مع الأصدقاء" } },
+      { src: "/work/sheda-online/levels.webp", frame: "browser", alt: { en: "Choosing the bots' difficulty", ar: "اختيار مستوى صعوبة اللاعبين الآليين" } },
+      { src: "/work/sheda-online/table-mobile.webp", frame: "phone", alt: { en: "The table on a phone", ar: "الطاولة على الجوال" } },
+    ],
     cvOrder: {},
     cvOneLine: {
       cv: ["ai", "backend"],
@@ -320,7 +356,7 @@ export const projects: Project[] = [
   {
     slug: "sada-almasar",
     client: true,
-    live: "https://sada-almasar.com",
+    live: "https://www.sada-almasar.com",
     name: { en: "Sada Al-Masar", ar: "صدى المسار" },
     tagline: {
       en: "Bilingual construction company site with a custom CMS",
@@ -331,8 +367,10 @@ export const projects: Project[] = [
     stack: ["TanStack Start", "React 19", "Tailwind 4", "Supabase", "Cloudflare"],
     metrics: [{ value: "6", label: { en: "CMS-managed tables", ar: "جداول يديرها المالك" } }],
     images: [
-      { src: "/work/sada-almasar/hero.png", frame: "browser", alt: { en: "Sada Al-Masar home page", ar: "الصفحة الرئيسية لموقع صدى المسار" } },
-      { src: "/work/sada-almasar/projects.png", frame: "browser", alt: { en: "Sada Al-Masar projects page", ar: "صفحة مشاريع صدى المسار" } },
+      { src: "/work/sada-almasar/hero.webp", frame: "browser", alt: { en: "Sada Al-Masar home page", ar: "الصفحة الرئيسية لموقع صدى المسار" } },
+      { src: "/work/sada-almasar/projects.webp", frame: "browser", alt: { en: "Projects section with category filters", ar: "قسم المشاريع مع تصفية حسب النوع" } },
+      { src: "/work/sada-almasar/services.webp", frame: "browser", alt: { en: "Services section", ar: "قسم الخدمات" } },
+      { src: "/work/sada-almasar/home-mobile.webp", frame: "phone", alt: { en: "Home page on a phone", ar: "الصفحة الرئيسية على الجوال" } },
     ],
     cvOrder: {},
     bullets: [],
@@ -340,7 +378,7 @@ export const projects: Project[] = [
   {
     slug: "direct-ways",
     client: true,
-    live: "https://directways.ae",
+    live: "https://direct-ways.vercel.app",
     name: { en: "Direct Ways", ar: "Direct Ways" },
     tagline: {
       en: "UAE travel agency site — flights, hotels, Umrah, visas",
@@ -351,7 +389,215 @@ export const projects: Project[] = [
     stack: ["TanStack Start", "React 19", "Tailwind 4", "Recharts"],
     metrics: [],
     images: [
-      { src: "/work/direct-ways/hero.jpg", frame: "browser", alt: { en: "Direct Ways hero image of Maldives villas", ar: "صورة واجهة Direct Ways لفلل المالديف" } },
+      { src: "/work/direct-ways/home.webp", frame: "browser", alt: { en: "Direct Ways home page", ar: "الصفحة الرئيسية لموقع Direct Ways" } },
+      { src: "/work/direct-ways/offers.webp", frame: "browser", alt: { en: "Travel offers section", ar: "قسم عروض السفر" } },
+      { src: "/work/direct-ways/packages.webp", frame: "browser", alt: { en: "Packages page", ar: "صفحة الباقات" } },
+      { src: "/work/direct-ways/home-mobile.webp", frame: "phone", alt: { en: "Home page on a phone", ar: "الصفحة الرئيسية على الجوال" } },
+    ],
+    cvOrder: {},
+    bullets: [],
+  },
+
+  // ---------- added 2026-12: facts from each repo (README, HANDOVER, package.json, seed data) ----------
+  {
+    slug: "label",
+    live: "https://label-sy.vercel.app",
+    client: true,
+    featured: 8,
+    name: { en: "LABEL", ar: "LABEL" },
+    tagline: {
+      en: "Scroll-story site for a Damascus streetwear brand, with an Arabic CMS",
+      ar: "موقع قصصي بالتمرير لعلامة أزياء دمشقية، مع لوحة تحكم عربية",
+    },
+    period: "2026",
+    role: { en: "Freelance — build, CMS, security & handover", ar: "عمل حر — تطوير ولوحة تحكم وأمان وتسليم" },
+    stack: ["Next.js 15", "React 19", "Tailwind 4", "Supabase", "Framer Motion", "WebGL", "Web Audio", "k6"],
+    metrics: [
+      { value: "18/18", label: { en: "anonymous RLS checks passed", ar: "فحص RLS لزائر مجهول ناجح" } },
+      { value: "0", label: { en: "production dependency vulnerabilities", ar: "ثغرة في اعتماديات الإنتاج" } },
+    ],
+    links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("LABEL") }],
+    images: [
+      { src: "/work/label/hero.webp", frame: "browser", alt: { en: "LABEL home: “Not louder. Just clearer.”", ar: "الصفحة الرئيسية لـ LABEL" } },
+      { src: "/work/label/chapter.webp", frame: "browser", alt: { en: "A scroll chapter over the WebGL background", ar: "فصل من القصة بالتمرير فوق خلفية WebGL" } },
+      { src: "/work/label/hero-mobile.webp", frame: "phone", alt: { en: "LABEL on a phone", ar: "LABEL على الجوال" } },
+      { src: "/work/label/admin-login.webp", frame: "browser", alt: { en: "Admin sign-in for the Arabic CMS", ar: "تسجيل الدخول إلى لوحة التحكم العربية" } },
+    ],
+    cvOrder: {},
+    bullets: [
+      {
+        cv: [],
+        text: {
+          en: "Built a sticky scroll-chapter homepage over a WebGL shader background, with sound generated in the browser (Web Audio) that reacts to scrolling, and English/Arabic copy.",
+          ar: "بنيت صفحة رئيسية بفصول تثبت أثناء التمرير فوق خلفية WebGL، مع صوت يُولَّد في المتصفح (Web Audio) ويتفاعل مع التمرير، ونصوص عربية وإنجليزية.",
+        },
+      },
+      {
+        cv: [],
+        text: {
+          en: "Gave the owner an Arabic CMS on Supabase for pieces, stories, feed, menu, categories, audio and contact; pieces are ordered through WhatsApp with size selection.",
+          ar: "سلّمت المالك لوحة تحكم عربية على Supabase للقطع والقصص والمنشورات والقائمة والتصنيفات والصوت والتواصل؛ وتُطلب القطع عبر واتساب مع اختيار المقاس.",
+        },
+      },
+      {
+        cv: [],
+        text: {
+          en: "Checked the admin on the server three times (request, page, database RLS), closed public sign-up, rejected the CVE-2025-29927 middleware bypass, and cached the homepage with ISR that refreshes on every save.",
+          ar: "تُفحص لوحة التحكم على الخادم ثلاث مرات (الطلب، الصفحة، RLS في قاعدة البيانات)، وأُغلق التسجيل العام، ورُفض تجاوز middleware المعروف بـ CVE-2025-29927، وتُخزَّن الصفحة الرئيسية بـ ISR وتتحدّث بعد كل حفظ.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "spacecraft",
+    featured: 1.5,
+    name: { en: "SpaceCraft", ar: "سبيس كرافت" },
+    tagline: {
+      en: "3D room designer connected to a furniture store: arrange, price, order",
+      ar: "مصمّم غرف ثلاثي الأبعاد مرتبط بمتجر أثاث: رتّب، شاهد السعر، اطلب",
+    },
+    period: "2026",
+    role: { en: "Product — design & full-stack build (MVP)", ar: "منتج — تصميم وتطوير متكامل (نسخة أولى)" },
+    stack: ["Next.js 16", "React 19", "React Three Fiber", "three.js", "Prisma 7", "PostgreSQL", "Better Auth", "S3", "Playwright", "Docker"],
+    metrics: [
+      { value: "26", label: { en: "test files (unit, integration, E2E)", ar: "ملف اختبار (وحدات، تكامل، E2E)" } },
+      { value: "2", label: { en: "editors: desktop & touch", ar: "محرّران: سطح المكتب واللمس" } },
+    ],
+    links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("spacecraft") }],
+    images: [
+      { src: "/work/spacecraft/editor.webp", frame: "browser", alt: { en: "3D editor: a furnished living room with a live price summary", ar: "المحرّر ثلاثي الأبعاد: غرفة معيشة مؤثّثة مع ملخص سعر مباشر" } },
+      { src: "/work/spacecraft/store.webp", frame: "browser", alt: { en: "Store home in Arabic", ar: "الصفحة الرئيسية للمتجر" } },
+      { src: "/work/spacecraft/product.webp", frame: "browser", alt: { en: "Product page with real dimensions and “try it in a room”", ar: "صفحة منتج بأبعاد حقيقية وزر «جرّبه في غرفة»" } },
+      { src: "/work/spacecraft/editor-en.webp", frame: "browser", alt: { en: "The editor in English", ar: "المحرّر بالإنجليزية" } },
+      { src: "/work/spacecraft/editor-mobile.webp", frame: "phone", alt: { en: "Touch editor on a phone", ar: "محرّر اللمس على الجوال" } },
+    ],
+    cvOrder: {},
+    bullets: [
+      {
+        cv: [],
+        text: {
+          en: "A design is a versioned JSON scene holding only ids, millimetre positions and finish codes; prices, stock and names always come from the database, and the cart is priced on the server from the saved design.",
+          ar: "التصميم مشهد JSON بإصدارات لا يحمل إلا المعرّفات والمواقع بالمليمتر ورموز التشطيب؛ الأسعار والمخزون والأسماء تأتي دائماً من قاعدة البيانات، والسلة تُسعَّر على الخادم من التصميم المحفوظ.",
+        },
+      },
+      {
+        cv: [],
+        text: {
+          en: "Pure, unit-tested geometry keeps furniture inside the room (hard clamp, slides along walls); a GLB pipeline validates and compresses uploaded models against their real dimensions.",
+          ar: "هندسة ثنائية الأبعاد مختبرة تبقي الأثاث داخل الغرفة (يتوقف عند الجدار وينزلق بمحاذاته)، وخط معالجة لملفات GLB يتحقق من أبعاد النماذج المرفوعة ويضغطها.",
+        },
+      },
+      {
+        cv: [],
+        text: {
+          en: "Checkout through a test payment gateway with signed webhooks and stock reservation; Arabic-first RTL, CSP and rate limits, and a lint rule that keeps three.js out of the store bundles.",
+          ar: "إتمام الطلب عبر بوابة دفع تجريبية مع webhooks موقّعة وحجز للمخزون؛ العربية أولاً مع RTL، وCSP وحدود للطلبات، وقاعدة lint تمنع three.js من دخول حزم المتجر.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "building-3d",
+    live: "https://building-3d-viewer.vercel.app",
+    featured: 9,
+    name: { en: "Mahdar 2310/4 — 3D Building Viewer", ar: "مبنى المحضر 2310/4 — عارض ثلاثي الأبعاد" },
+    tagline: {
+      en: "Interactive 3D model of a planned 9-storey building, generated from one config file",
+      ar: "نموذج تفاعلي ثلاثي الأبعاد لمبنى مخطّط من 9 طوابق، يُولَّد من ملف إعداد واحد",
+    },
+    period: "2026",
+    stack: ["three.js", "JavaScript (ES modules)", "Vite", "polygon-clipping"],
+    metrics: [
+      { value: "529 m²", label: { en: "surveyed corner lot", ar: "مساحة العقار" } },
+      { value: "30", label: { en: "studios across 5 floors", ar: "استوديو على 5 طوابق" } },
+      { value: "17", label: { en: "parking stalls", ar: "موقف سيارات" } },
+    ],
+    links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("building-3d-viewer") }],
+    images: [
+      { src: "/work/building-3d/overview.webp", frame: "browser", alt: { en: "The whole building on its surveyed lot", ar: "المبنى كاملاً على حدود العقار المساحية" } },
+      { src: "/work/building-3d/exploded.webp", frame: "browser", alt: { en: "Exploded view of every floor", ar: "عرض الطوابق مفكّكة" } },
+      { src: "/work/building-3d/unit.webp", frame: "browser", alt: { en: "A studio selected, with its area, balcony and orientation", ar: "استوديو محدّد مع مساحته وبلكونه واتجاهه" } },
+      { src: "/work/building-3d/section.webp", frame: "browser", alt: { en: "Section cut through the building", ar: "مقطع عرضي في المبنى" } },
+      { src: "/work/building-3d/schedule.webp", frame: "browser", alt: { en: "Area schedule with CSV export", ar: "جدول المساحات مع تصدير CSV" } },
+    ],
+    cvOrder: {},
+    bullets: [
+      {
+        cv: [],
+        text: {
+          en: "Solved the lot polygon from surveyed edge lengths and generated every floor plan from a single config file: parking, 4 shops, 4 offices, 30 studios and a rooftop café.",
+          ar: "حسبت مضلّع العقار من أطوال الأضلاع المساحية، وتتولّد كل مخططات الطوابق من ملف إعداد واحد: مواقف، 4 محلات، 4 مكاتب، 30 استوديو، ومقهى على السطح.",
+        },
+      },
+      {
+        cv: [],
+        text: {
+          en: "Click any unit to inspect it; exploded, x-ray and section views, sun and shadow by hour, a first-person walk mode, CSV area schedule and shareable deep links.",
+          ar: "انقر أي وحدة لتفاصيلها؛ عرض مفكّك وشفاف ومقطعي، وشمس وظلال حسب الساعة، ووضع تجوّل من منظور الشخص، وجدول مساحات بتصدير CSV، وروابط تفتح منظراً محدداً.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "al-maydani",
+    live: "https://al-maydani-almumayaz.vercel.app",
+    client: true,
+    featured: 10,
+    name: { en: "Al-Maydani Al-Mumayaz", ar: "الميداني المميز" },
+    tagline: {
+      en: "Arabic landing site for a restaurant with branches in Rif Dimashq",
+      ar: "موقع تعريفي عربي لمطعم بفروع في ريف دمشق",
+    },
+    period: "2026",
+    role: { en: "Freelance — design & front-end", ar: "عمل حر — تصميم وتطوير واجهات" },
+    stack: ["React 18", "TypeScript", "Vite", "Tailwind", "shadcn/ui"],
+    metrics: [],
+    images: [
+      { src: "/work/al-maydani/hero.webp", frame: "browser", alt: { en: "Restaurant home page", ar: "الصفحة الرئيسية للمطعم" } },
+      { src: "/work/al-maydani/featured.webp", frame: "browser", alt: { en: "Featured dishes", ar: "الأطباق المميزة" } },
+      { src: "/work/al-maydani/branches.webp", frame: "browser", alt: { en: "Branches with click-to-call numbers and maps", ar: "الفروع مع أرقام للاتصال المباشر وخرائط" } },
+      { src: "/work/al-maydani/hero-mobile.webp", frame: "phone", alt: { en: "Home page on a phone", ar: "الصفحة الرئيسية على الجوال" } },
+    ],
+    cvOrder: {},
+    bullets: [],
+  },
+  {
+    slug: "nextrade",
+    featured: 11,
+    name: { en: "NexTrade", ar: "NexTrade" },
+    tagline: {
+      en: "Crypto trading dashboard on live Binance market data",
+      ar: "لوحة تداول عملات رقمية ببيانات Binance المباشرة",
+    },
+    period: "2026",
+    stack: ["React 18", "TypeScript", "Vite", "lightweight-charts", "Recharts", "Supabase", "Binance WebSocket"],
+    metrics: [],
+    images: [
+      { src: "/work/nextrade/dashboard.webp", frame: "browser", alt: { en: "Markets table with live prices and sparklines", ar: "جدول الأسواق بأسعار مباشرة ورسوم مصغّرة" } },
+      { src: "/work/nextrade/chart.webp", frame: "browser", alt: { en: "Candlestick chart for BTC", ar: "رسم الشموع لعملة BTC" } },
+      { src: "/work/nextrade/wallet.webp", frame: "browser", alt: { en: "Wallet page", ar: "صفحة المحفظة" } },
+      { src: "/work/nextrade/dashboard-mobile.webp", frame: "phone", alt: { en: "Markets on a phone", ar: "الأسواق على الجوال" } },
+    ],
+    cvOrder: {},
+    bullets: [],
+  },
+  {
+    slug: "mor-scores",
+    live: "https://shedaa-calculator.vercel.app",
+    featured: 12,
+    name: { en: "Mor Score Keeper", ar: "حسابات المور" },
+    tagline: {
+      en: "Score keeper for groups who play the Mor card game: matches, standings, stats",
+      ar: "تطبيق لتسجيل نقاط لعبة المور: المباريات والترتيب والإحصائيات",
+    },
+    period: "2026",
+    stack: ["React 18", "TypeScript", "Vite", "Supabase", "TanStack Query"],
+    metrics: [],
+    links: [{ label: { en: "GitHub", ar: "GitHub" }, href: "https://github.com/Mohammedsamman18/Shedaa-Calculator" }],
+    images: [
+      { src: "/work/mor-scores/home.webp", frame: "phone", alt: { en: "Home screen", ar: "الشاشة الرئيسية" } },
+      { src: "/work/mor-scores/stats.webp", frame: "phone", alt: { en: "Player standings (demo data)", ar: "ترتيب اللاعبين (بيانات تجريبية)" } },
+      { src: "/work/mor-scores/history.webp", frame: "phone", alt: { en: "Match history (demo data)", ar: "سجل المباريات (بيانات تجريبية)" } },
     ],
     cvOrder: {},
     bullets: [],

@@ -64,6 +64,24 @@ try {
   await c.screenshot({ path: `${out}/case-belle-top.png` });
   await c.screenshot({ path: `${out}/case-belle-full.png`, fullPage: true });
 
+  // work pages without a written case study (screens only), and the lightbox
+  for (const path of ["en/work/label", "ar/work/spacecraft", "en/work/al-maydani"]) {
+    const w = await page({ width: 1440, height: 900 });
+    await w.goto(`${BASE}/${path}`, { waitUntil: "networkidle" });
+    await w.waitForTimeout(4000);
+    const name = path.replaceAll("/", "-");
+    await w.screenshot({ path: `${out}/${name}-full.png`, fullPage: true });
+    const shot = w.locator("button[aria-label]", { has: w.locator("img") }).first();
+    await shot.scrollIntoViewIfNeeded();
+    await shot.click();
+    await w.waitForTimeout(800);
+    await w.keyboard.press("ArrowRight");
+    await w.waitForTimeout(600);
+    await w.screenshot({ path: `${out}/${name}-lightbox.png` });
+    await w.keyboard.press("Escape");
+    await w.close();
+  }
+
   const m = await page({ width: 390, height: 844 }, true);
   await m.goto(`${BASE}/en`, { waitUntil: "networkidle" });
   await m.waitForTimeout(5000);

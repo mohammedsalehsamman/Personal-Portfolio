@@ -6,8 +6,8 @@ export const profile = {
   email: "mohammedsalehsamman@gmail.com",
   phone: "+963 985 911 577",
   links: {
-    // Update `portfolio` once the new site is deployed to its own domain.
-    portfolio: "https://mssportfolio.vercel.app",
+    // portfolio-v2. (mssportfolio.vercel.app is the old first portfolio; the OS version is mss-portfolio-computer.vercel.app.)
+    portfolio: "https://mss--portfolio.vercel.app",
     github: "https://github.com/mohammedsalehsamman",
     linkedin: "https://www.linkedin.com/in/mohammed-samman-221210448",
   },
