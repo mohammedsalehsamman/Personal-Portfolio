@@ -37,9 +37,18 @@ export function FramedImage({ image, lang, url, priority }: { image: ProjectImag
   );
   if (image.frame === "phone") return <PhoneFrame>{img}</PhoneFrame>;
   if (image.frame === "browser") return <BrowserFrame url={url}>{img}</BrowserFrame>;
+  // "plain": charts, renders and app windows, shown at their own aspect ratio (tall chat screens capped in height)
   return (
-    <div className="relative aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
-      <Image src={image.src} alt={image.alt[lang]} fill sizes="320px" className="object-contain p-4" />
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
+      <Image
+        src={image.src}
+        alt={image.alt[lang]}
+        width={1600}
+        height={1000}
+        priority={priority}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="mx-auto block h-auto max-h-[640px] w-auto max-w-full object-contain"
+      />
     </div>
   );
 }

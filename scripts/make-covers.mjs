@@ -85,7 +85,7 @@ const phoneFrame = (shot, style = "") => `<div class="phone" style="background-i
 const plainFrame = (shot, style = "") => `<div class="plain" style="background-image:url('${shot.url}');${style}"></div>`;
 const tallFrame = (shot, style = "") => `<div class="tall" style="background-image:url('${shot.url}');aspect-ratio:${shot.ratio};${style}"></div>`;
 const anyFrame = (shot, host, w) =>
-  shot.tall ? tallFrame(shot, `width:${Math.round(w * 0.45)}px`) : shot.frame === "phone" ? phoneFrame(shot, `width:${Math.round(w * 0.42)}px`) : shot.frame === "plain" ? plainFrame(shot, `width:${w}px;aspect-ratio:4/3`) : browserFrame(shot, host, `width:${w}px`);
+  shot.tall ? tallFrame(shot, `width:${Math.round(w * 0.45)}px`) : shot.frame === "phone" ? phoneFrame(shot, `width:${Math.round(w * 0.42)}px`) : shot.frame === "plain" ? plainFrame(shot, `width:${w}px;aspect-ratio:${shot.ratio}`) : browserFrame(shot, host, `width:${w}px`);
 
 const page = (lang, w, h, body) =>
   `<!doctype html><html dir="${lang === "ar" ? "rtl" : "ltr"}" lang="${lang}"><head><meta charset="utf-8"><style>${css}

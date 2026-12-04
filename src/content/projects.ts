@@ -212,10 +212,10 @@ export const projects: Project[] = [
     ],
     links: [{ label: { en: "GitHub", ar: "GitHub" }, href: "https://github.com/Mohammedsamman18/telecom-churn-prediction" }],
     images: [
-      { src: "/work/telecom-churn/f1-comparison.webp", frame: "browser", alt: { en: "F1, recall, precision and ROC-AUC for 10 models, with and without SMOTE", ar: "مقارنة F1 وRecall وPrecision وROC-AUC لـ 10 نماذج مع SMOTE وبدونه" } },
-      { src: "/work/telecom-churn/roc-curves.webp", frame: "browser", alt: { en: "ROC curves of the compared models", ar: "منحنيات ROC للنماذج المقارنة" } },
+      { src: "/work/telecom-churn/f1-comparison.webp", frame: "plain", alt: { en: "F1, recall, precision and ROC-AUC for 10 models, with and without SMOTE", ar: "مقارنة F1 وRecall وPrecision وROC-AUC لـ 10 نماذج مع SMOTE وبدونه" } },
+      { src: "/work/telecom-churn/roc-curves.webp", frame: "plain", alt: { en: "ROC curves of the compared models", ar: "منحنيات ROC للنماذج المقارنة" } },
       { src: "/work/telecom-churn/shap-summary.webp", frame: "plain", alt: { en: "SHAP summary of the features that drive churn", ar: "ملخص SHAP للميزات المؤثرة في التسرّب" } },
-      { src: "/work/telecom-churn/segments.webp", frame: "browser", alt: { en: "Customer segments by tenure and monthly charges", ar: "شرائح العملاء حسب مدة الاشتراك والفاتورة الشهرية" } },
+      { src: "/work/telecom-churn/segments.webp", frame: "plain", alt: { en: "Customer segments by tenure and monthly charges", ar: "شرائح العملاء حسب مدة الاشتراك والفاتورة الشهرية" } },
     ],
     cvOrder: { ai: 3 },
     bullets: [
@@ -340,9 +340,15 @@ export const projects: Project[] = [
       ar: "خدمات موزّعة بـ SOAP وRMI بلغة Java",
     },
     period: "2026",
-    stack: ["Java 17", "JAX-WS", "Java RMI", "Maven", "Swing"],
+    stack: ["Java 17", "JAX-WS", "Java RMI", "Maven", "Swing", "SQLite"],
     metrics: [],
     links: [{ label: { en: "GitHub", ar: "GitHub" }, href: gh("dscc-dis") }],
+    images: [
+      { src: "/work/dscc-dis/dashboard.webp", frame: "plain", alt: { en: "Dashboard combining both servers: SOAP employees and payroll, RMI library stats, and a live activity feed", ar: "لوحة تجمع الخادمين: الموظفون والرواتب عبر SOAP، وإحصاءات المكتبة عبر RMI، مع سجل نشاط مباشر" } },
+      { src: "/work/dscc-dis/employees.webp", frame: "plain", alt: { en: "Employees over SOAP: search, filter by department, add, edit, delete, CSV and PDF export", ar: "الموظفون عبر SOAP: بحث وتصفية حسب القسم وإضافة وتعديل وحذف وتصدير CSV وPDF" } },
+      { src: "/work/dscc-dis/reports.webp", frame: "plain", alt: { en: "Reports: overdue loans with fines so far, from RMI listLoans", ar: "التقارير: الإعارات المتأخرة مع الغرامات المترتبة، من RMI listLoans" } },
+      { src: "/work/dscc-dis/sign-in.webp", frame: "plain", alt: { en: "One sign-in for both systems, as employee or student", ar: "تسجيل دخول واحد للنظامين، كموظف أو كطالب" } },
+    ],
     cvOrder: {},
     cvOneLine: {
       cv: ["backend"],
