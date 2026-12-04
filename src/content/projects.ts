@@ -563,6 +563,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nextrade",
+    live: "https://nextrade-indol.vercel.app",
     featured: 11,
     name: { en: "NexTrade", ar: "NexTrade" },
     tagline: {
