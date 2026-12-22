@@ -141,18 +141,6 @@ export const projects = [
     ],
   },
   {
-    slug: "al-maydani",
-    cwd: "al-maydani-almumayaz",
-    dev: "npm run dev",
-    base: "http://localhost:8080",
-    shots: [
-      { name: "hero", wait: 3000 },
-      { name: "featured", wait: 3000, action: scrollTo("#featured") },
-      { name: "branches", wait: 3000, action: scrollTo("#branches") },
-      { name: "hero-mobile", viewport: "mobile", wait: 3000 },
-    ],
-  },
-  {
     slug: "sheda-online",
     cwd: "sheda-online",
     dev: "npm run dev -- --port 8080 --strictPort",

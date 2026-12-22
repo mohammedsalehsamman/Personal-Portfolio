@@ -65,7 +65,7 @@ try {
   await c.screenshot({ path: `${out}/case-belle-full.png`, fullPage: true });
 
   // work pages without a written case study (screens only), and the lightbox
-  for (const path of ["en/work/label", "ar/work/spacecraft", "en/work/al-maydani"]) {
+  for (const path of ["en/work/label", "ar/work/spacecraft", "en/work/direct-ways"]) {
     const w = await page({ width: 1440, height: 900 });
     await w.goto(`${BASE}/${path}`, { waitUntil: "networkidle" });
     await w.waitForTimeout(4000);

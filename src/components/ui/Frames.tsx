@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { ProjectImage, Locale } from "@/content/types";
 
-export function BrowserFrame({ url, children }: { url: string; children: React.ReactNode }) {
+/** `wide` is for a frame that spans the whole container: a shorter ratio keeps it inside the viewport. */
+export function BrowserFrame({ url, wide = false, children }: { url: string; wide?: boolean; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e15] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
       <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3" dir="ltr">
@@ -10,7 +11,7 @@ export function BrowserFrame({ url, children }: { url: string; children: React.R
         <span className="size-2.5 rounded-full bg-[#28c840]" />
         <span className="ms-3 truncate rounded-full bg-white/5 px-3 py-0.5 font-mono text-[11px] text-muted">{url}</span>
       </div>
-      <div className="relative aspect-[16/10] overflow-hidden">{children}</div>
+      <div className={`relative aspect-[16/10] overflow-hidden ${wide ? "md:aspect-[21/9]" : ""}`}>{children}</div>
     </div>
   );
 }

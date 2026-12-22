@@ -22,21 +22,23 @@ export function ClientSites({ lang }: { lang: Locale }) {
             const host = liveLabel(p);
             const img = p.images?.find((x) => x.frame === "browser") ?? p.images?.[0];
             const page = hasWorkPage(p.slug);
+            // with an odd count the last site fills its row instead of leaving a gap
+            const wide = i === clientSites.length - 1 && i % 2 === 0;
             const frame = (
-                  <BrowserFrame url={host}>
+                  <BrowserFrame url={host} wide={wide}>
                     {img && (
                       <Image
                         src={img.src}
                         alt={img.alt[lang]}
                         fill
-                        sizes="(min-width: 768px) 45vw, 100vw"
+                        sizes={wide ? "100vw" : "(min-width: 768px) 45vw, 100vw"}
                         className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04]"
                       />
                     )}
                   </BrowserFrame>
             );
             return (
-              <article key={p.slug} data-reveal data-delay={i * 0.12} className="group">
+              <article key={p.slug} data-reveal data-delay={i * 0.12} className={`group ${wide ? "md:col-span-2" : ""}`}>
                 {page ? (
                   <TransitionLink href={workHref(lang, p.slug)} data-tilt data-cursor-label={lang === "ar" ? "افتح" : "Open"} className="tilt-card block" aria-label={`${p.name[lang]} — ${ui.clients.view[lang]}`}>
                     {frame}
