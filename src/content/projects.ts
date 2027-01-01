@@ -139,13 +139,15 @@ export const projects: Project[] = [
     ],
     links: [{ label: { en: "All downloads", ar: "كل التنزيلات" }, href: "https://mss.mohammedsamman.com/en/downloads/", hrefAr: "https://mss.mohammedsamman.com/ar/downloads/" }],
     images: [
-      { src: "/work/mss-hub/home.en.webp", srcAr: "/work/mss-hub/home.ar.webp", frame: "browser", alt: { en: "MSS Hub, the home of the suite", ar: "MSS Hub، موقع الحزمة" } },
+      { src: "/work/mss-suite/home.en.webp", srcAr: "/work/mss-suite/home.ar.webp", frame: "browser", alt: { en: "MSS Hub, the home of the suite", ar: "MSS Hub، موقع الحزمة" } },
       { src: "/work/tracelab/waterfall.en.webp", srcAr: "/work/tracelab/waterfall.ar.webp", frame: "plain", alt: { en: "TraceLab: one request over four services", ar: "TraceLab: طلب واحد عبر أربع خدمات" } },
       { src: "/work/datalens/experiment.en.webp", srcAr: "/work/datalens/experiment.ar.webp", frame: "plain", alt: { en: "DataLens: an index measured in the lab", ar: "DataLens: قياس فهرس في المختبر" } },
       { src: "/work/repolens/map.en.webp", srcAr: "/work/repolens/map.ar.webp", frame: "plain", alt: { en: "RepoLens: the map of a repository", ar: "RepoLens: خريطة مستودع" } },
       { src: "/work/webaudit/visual-diff.en.webp", srcAr: "/work/webaudit/visual-diff.ar.webp", frame: "plain", alt: { en: "WebAudit: a visual change beside the approved page", ar: "WebAudit: تغيير في الشكل بجانب الصفحة المعتمدة" } },
       { src: "/work/devdock/dashboard.en.webp", srcAr: "/work/devdock/dashboard.ar.webp", frame: "plain", alt: { en: "DevDock: local projects and their state", ar: "DevDock: المشاريع المحلية وحالتها" } },
       { src: "/work/keyflow/home.en.webp", srcAr: "/work/keyflow/home.ar.webp", frame: "plain", alt: { en: "KeyFlow: the wrong layout corrected in place", ar: "KeyFlow: تصحيح لغة الكتابة في مكانها" } },
+      { src: "/work/mss-suite/product.en.webp", srcAr: "/work/mss-suite/product.ar.webp", frame: "browser", alt: { en: "MSS Hub: the page of one app", ar: "MSS Hub: صفحة أحد التطبيقات" } },
+      { src: "/work/mss-suite/phone.en.webp", srcAr: "/work/mss-suite/phone.ar.webp", frame: "phone", alt: { en: "MSS Hub on a phone", ar: "MSS Hub على الجوال" } },
     ],
     cvOrder: { backend: 4, ai: 5 },
     bullets: [
@@ -168,6 +170,13 @@ export const projects: Project[] = [
         text: {
           en: "DataLens tests an index in a throwaway PostgreSQL or MySQL lab before the real database is touched, and DevDock diagnoses and starts local projects with 65 rules and repairs that are previewed first.",
           ar: "يختبر DataLens الفهرس في مختبر PostgreSQL أو MySQL مؤقت قبل لمس قاعدة البيانات الحقيقية، ويشخّص DevDock المشاريع المحلية ويشغّلها عبر 65 قاعدة وإصلاحات تُعايَن أولاً.",
+        },
+      },
+      {
+        cv: [],
+        text: {
+          en: "MSS Hub is the suite's website: 27 pages per language written from one typed catalog, with 332 tests. Each product page lists the app's limits and says when it uses the network.",
+          ar: "MSS Hub هو موقع الحزمة: 27 صفحة لكل لغة تُكتب من فهرس واحد مضبوط الأنواع، مع 332 اختباراً. وتذكر صفحة كل تطبيق حدوده ومتى يستخدم الشبكة.",
         },
       },
     ],
@@ -519,33 +528,6 @@ export const projects: Project[] = [
       { cv: [], text: { en: "Labels each link exact, inferred, ambiguous, unresolved or external. Ambiguous ones are listed, not guessed.", ar: "يصنّف كل رابط: مؤكد أو مستنتج أو غير محسوم أو غير معروف أو خارجي. وما لم يُحسم يُعرض ولا يُخمَّن." } },
       { cv: [], text: { en: "The impact lab starts with the tests to run first and names what it cannot see.", ar: "يبدأ مختبر الأثر بالاختبارات التي يجب تشغيلها أولاً، ويذكر ما لا يستطيع رؤيته." } },
       { cv: [], text: { en: "Compares the structure of two commits without checking anything out. The repository is only read.", ar: "يقارن البنية بين إيداعين دون سحب أي ملفات. ويُقرأ المستودع فقط." } },
-    ],
-  },
-  {
-    slug: "mss-hub",
-    categories: ["tools"],
-    live: "https://mss.mohammedsamman.com",
-    privateSource: true,
-    name: { en: "MSS Hub", ar: "MSS Hub" },
-    tagline: {
-      en: "The product site of the suite: what each app does, where it works, and where it does not",
-      ar: "موقع منتجات الحزمة: ما يفعله كل تطبيق، وأين يعمل، وأين لا يعمل",
-    },
-    period: "2026",
-    stack: ["Next.js", "TypeScript", "Static export", "CSS", "Playwright", "Vitest"],
-    metrics: [
-      { value: "332", label: { en: "tests: 146 unit, 186 browser", ar: "اختباراً: 146 وحدات و186 متصفح" } },
-      { value: "99–100", label: { en: "Lighthouse, home page", ar: "Lighthouse للصفحة الرئيسية" }, note: { en: "Lab measurement of the static build on my computer.", ar: "قياس مخبري للنسخة الثابتة على حاسوبي." } },
-    ],
-    images: [
-      { src: "/work/mss-hub/home.en.webp", srcAr: "/work/mss-hub/home.ar.webp", frame: "browser", alt: { en: "MSS Hub home page", ar: "الصفحة الرئيسية لـ MSS Hub" } },
-      { src: "/work/mss-hub/product.en.webp", srcAr: "/work/mss-hub/product.ar.webp", frame: "browser", alt: { en: "A product page", ar: "صفحة أحد المنتجات" } },
-      { src: "/work/mss-hub/phone.en.webp", srcAr: "/work/mss-hub/phone.ar.webp", frame: "phone", alt: { en: "The home page on a phone", ar: "الصفحة الرئيسية على الجوال" } },
-    ],
-    cvOrder: {},
-    bullets: [
-      { cv: [], text: { en: "27 pages per language, written from one typed catalog, so an app's version, limits and downloads are stated once.", ar: "27 صفحة لكل لغة تُكتب من فهرس واحد مضبوط الأنواع، فيُذكر إصدار التطبيق وحدوده وتنزيلاته مرة واحدة." } },
-      { cv: [], text: { en: "Each product page lists its limits and says exactly when the app uses the network and what it stores.", ar: "تذكر صفحة كل منتج حدوده، ومتى يستخدم الشبكة بالضبط، وماذا يخزّن." } },
     ],
   },
   // ---------- 3D and cinematic ----------

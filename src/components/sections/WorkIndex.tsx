@@ -55,16 +55,16 @@ export function WorkIndex({ items, lang, variant = "compact" }: { items: IndexIt
       </div>
 
       {variant === "compact" ? (
-        <ul className={`mt-6 grid md:grid-cols-2 md:gap-x-10 ${filter === "all" ? "index-short" : ""}`}>
+        <ul className={`mt-6 grid grid-cols-1 md:grid-cols-2 md:gap-x-10 ${filter === "all" ? "index-short" : ""}`}>
           {shown.map((p) => (
             <li key={p.slug}>
               <TransitionLink href={p.href} className="index-row group">
                 <span className="index-thumb">{p.thumb && <Thumb thumb={p.thumb} sizes="96px" />}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-display text-lg font-semibold transition-colors group-hover:text-accent">
+                  <span className="line-clamp-2 font-display text-lg leading-snug font-semibold transition-colors group-hover:text-accent md:line-clamp-1">
                     <Bidi text={p.name} lang={lang} />
                   </span>
-                  <span className="block truncate text-sm text-muted">
+                  <span className="line-clamp-3 text-sm text-muted md:line-clamp-1">
                     <Bidi text={p.tagline} lang={lang} />
                   </span>
                 </span>
@@ -76,7 +76,7 @@ export function WorkIndex({ items, lang, variant = "compact" }: { items: IndexIt
           ))}
         </ul>
       ) : (
-        <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p, i) => (
             <li key={p.slug}>
               <TransitionLink href={p.href} className="group block">

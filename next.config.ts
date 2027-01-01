@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/:path*", has: [{ type: "host", value: "mss--portfolio.vercel.app" }], destination: "https://mohammedsamman.com/:path*", permanent: true },
       // the card game and its score keeper are one product now
       { source: "/:lang(en|ar)/work/:slug(sheda-online|mor-scores)", destination: "/:lang/work/al-mawwar", permanent: true },
+      // the suite and its website were two cards for one thing
+      { source: "/:lang(en|ar)/work/mss-hub", destination: "/:lang/work/mss-suite", permanent: true },
       // taken out until they are developed further, so not permanent
       { source: "/:lang(en|ar)/work/:slug(nextrade|multi-chain-wallet)", destination: "/:lang/work", permanent: false },
     ];

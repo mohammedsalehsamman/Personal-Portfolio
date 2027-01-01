@@ -35,7 +35,7 @@ export const bySlug = (slug: string) => {
 /** The flagship chapters on the home page, in the order of projects.ts. The suite has a section of its own. */
 export const flagship = projects.filter((p) => p.flagship);
 export const SUITE = "mss-suite";
-export const suiteApps = projects.filter((p) => p.categories[0] === "tools" && !p.flagship && p.slug !== "mss-hub");
+export const suiteApps = projects.filter((p) => p.categories[0] === "tools" && !p.flagship);
 export const cinema = projects.filter((p) => p.categories[0] === "3d");
 export const clientSites = projects.filter((p) => p.client);
 export const moreWork = projects.filter((p) => p.categories[0] === "apps");

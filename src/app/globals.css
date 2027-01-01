@@ -125,6 +125,15 @@ html.lenis body {
     border-color: rgb(124 242 212 / 0.6);
     color: var(--accent);
   }
+  /* the smallest phones: a button with a full address in it still fits */
+  @media (max-width: 359px) {
+    .btn,
+    .btn-ghost {
+      gap: 0.4rem;
+      padding-inline: 1.1rem;
+      font-size: 0.82rem;
+    }
+  }
 
   .chip {
     border: 1px solid var(--line);
