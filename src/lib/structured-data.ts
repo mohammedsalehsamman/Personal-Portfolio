@@ -1,6 +1,7 @@
 import { bio } from "@/content/bio";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
+import { services, servicesPage } from "@/content/services";
 import { ui } from "@/content/ui";
 import type { Locale, Project } from "@/content/types";
 import { imageSrc, localHref, SITE_URL, workHref } from "./site";
@@ -42,6 +43,24 @@ export const aboutData = (lang: Locale) => ({
   url: abs(`/${lang}/about`),
   inLanguage: lang,
   mainEntity: { ...person, description: bio.lead[lang] },
+});
+
+export const servicesData = (lang: Locale) => ({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: servicesPage.title[lang],
+  description: servicesPage.description[lang],
+  url: abs(`/${lang}/services`),
+  inLanguage: lang,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: services.length,
+    itemListElement: services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: { "@type": "Service", name: s.title[lang], description: s.body[lang], url: abs(`/${lang}/services#${s.id}`), provider: { "@type": "Person", "@id": personId, name: profile.name.en, url: SITE_URL } },
+    })),
+  },
 });
 
 const list = (lang: Locale) =>

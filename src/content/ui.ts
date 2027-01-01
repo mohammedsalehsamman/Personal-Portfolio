@@ -16,6 +16,7 @@ export const ui = {
   skip: { en: "Skip to content", ar: "تخطَّ إلى المحتوى" },
   nav: {
     work: { en: "Work", ar: "الأعمال" },
+    services: { en: "Services", ar: "الخدمات" },
     about: { en: "About", ar: "نبذة" },
     contact: { en: "Contact", ar: "تواصل" },
     switchTo: { en: "عربي", ar: "English" },
@@ -85,6 +86,7 @@ export const ui = {
     title: { en: "Sites that are live and in use.", ar: "مواقع منشورة وقيد الاستخدام." },
     visit: { en: "Visit live site", ar: "زيارة الموقع" },
     view: { en: "View project", ar: "عرض المشروع" },
+    services: { en: "What I can build for your business", ar: "ما يمكنني بناؤه لعملك" },
   },
   more: {
     eyebrow: { en: "More work", ar: "أعمال أخرى" },

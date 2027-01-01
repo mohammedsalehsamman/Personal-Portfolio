@@ -17,6 +17,11 @@ export function ClientSites({ lang }: { lang: Locale }) {
         <h2 data-split className="mt-5 max-w-3xl font-display text-[clamp(2rem,3.8vw,3.4rem)] leading-[1] font-bold tracking-[-0.03em] rtl:leading-[1.25] rtl:tracking-normal">
           {ui.clients.title[lang]}
         </h2>
+        <p data-reveal className="mt-5">
+          <TransitionLink href={`/${lang}/services`} className="link-accent group text-sm">
+            {ui.clients.services[lang]} <Arrow />
+          </TransitionLink>
+        </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
           {clientSites.map((p, i) => {
             const host = liveLabel(p);

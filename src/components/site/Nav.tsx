@@ -30,17 +30,20 @@ export function Nav({ lang }: { lang: Locale }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const link = "relative py-1 text-sm text-fg/70 transition-colors hover:text-fg after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left rtl:after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:after:scale-x-100";
+  const link = "relative py-1 text-[13px] min-[390px]:text-sm text-fg/70 transition-colors hover:text-fg after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left rtl:after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:after:scale-x-100";
 
   return (
     <header ref={bar} className="pointer-events-none fixed inset-x-0 top-0 z-50 before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-28 before:bg-gradient-to-b before:from-bg before:via-bg/80 before:to-transparent *:pointer-events-auto">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8" aria-label="Primary">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 py-4 sm:px-8" aria-label="Primary">
         <TransitionLink href={`/${lang}`} className="font-display text-xl font-bold tracking-tight" data-magnetic dir="ltr">
           MS<span className="text-accent">.</span>
         </TransitionLink>
-        <div className="flex items-center gap-5 rounded-full border border-white/10 bg-bg/40 px-5 py-2 backdrop-blur-md sm:gap-7">
+        <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-bg/40 px-3 py-2 backdrop-blur-md min-[390px]:gap-5 min-[390px]:px-5 sm:gap-7">
           <TransitionLink href={`/${lang}/work`} className={link} aria-current={pathname === `/${lang}/work` ? "page" : undefined}>
             {ui.nav.work[lang]}
+          </TransitionLink>
+          <TransitionLink href={`/${lang}/services`} className={link} aria-current={pathname === `/${lang}/services` ? "page" : undefined}>
+            {ui.nav.services[lang]}
           </TransitionLink>
           <TransitionLink href={`/${lang}/about`} className={`${link} hidden sm:block`} aria-current={pathname === `/${lang}/about` ? "page" : undefined}>
             {ui.nav.about[lang]}

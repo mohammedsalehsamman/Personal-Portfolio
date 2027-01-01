@@ -7,7 +7,7 @@
 //   fiverr.png                          1280x769   Fiverr gig image
 // Usage: node scripts/make-covers.mjs [slug ...]
 //        node scripts/make-covers.mjs --slides [slug ...]   the carousel as pictures for Instagram: covers/slides-<lang>/01.jpg (1080x1350)
-//        node scripts/make-covers.mjs --og [slug ...]   share images of the site: public/og/<slug>.<lang>.jpg (and home)
+//        node scripts/make-covers.mjs --og [slug ...]   share images of the site: public/og/<slug>.<lang>.jpg (and home, services)
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,6 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const KIT = path.join(here, "..", "..", "portfolio-kit");
 const { projects } = await import("../src/content/projects.ts");
 const { profile } = await import("../src/content/profile.ts");
+const { services, servicesPage } = await import("../src/content/services.ts");
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? profile.links.portfolio).replace(/\/$/, "");
 const SITE_HOST = new URL(SITE).host;
 
@@ -268,6 +269,12 @@ try {
         const shots = (await Promise.all(pick.map((p) => shotsFor(p, lang)))).map((s) => s[0]).filter(Boolean);
         const html = og({ eyebrow: lang === "ar" ? "معرض الأعمال" : "Portfolio", title: profile.name[lang], line: profile.role[lang], stack: true }, shots, lang, SITE_HOST);
         jobs.push({ html, to: path.join(out, `home.${lang}.jpg`), w: 1200, h: 630 });
+      }
+      if (!only.size || only.has("services")) {
+        const pick = ["sada-almasar", "building-3d", "label"].map((slug) => projects.find((p) => p.slug === slug));
+        const shots = (await Promise.all(pick.map((p) => shotsFor(p, lang)))).map((s) => s[0]).filter(Boolean);
+        const html = og({ eyebrow: servicesPage.eyebrow[lang], title: servicesPage.title[lang], line: services.map((s) => s.short[lang]).join(" · "), stack: true }, shots, lang, SITE_HOST);
+        jobs.push({ html, to: path.join(out, `services.${lang}.jpg`), w: 1200, h: 630 });
       }
       for (const p of projects) {
         if (only.size && !only.has(p.slug)) continue;

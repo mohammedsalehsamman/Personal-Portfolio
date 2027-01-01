@@ -16,9 +16,10 @@ export function BrowserFrame({ url, children }: { url: string; children: React.R
   );
 }
 
-export function PhoneFrame({ children }: { children: React.ReactNode }) {
+/** `small`: several phones side by side, or one laid over a browser. On a phone screen each is about 100px wide. */
+export function PhoneFrame({ children, small }: { children: React.ReactNode; small?: boolean }) {
   return (
-    <div className="relative aspect-[9/19.5] w-full max-w-[270px] overflow-hidden rounded-[2.4rem] border-[7px] border-[#1a1e28] bg-black shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)]">
+    <div className={`relative aspect-[9/19.5] w-full max-w-[270px] overflow-hidden border-[#1a1e28] bg-black shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)] ${small ? "rounded-[1rem] border-[3px] sm:rounded-[1.7rem] sm:border-[6px]" : "rounded-[2.4rem] border-[7px]"}`}>
       {children}
     </div>
   );
