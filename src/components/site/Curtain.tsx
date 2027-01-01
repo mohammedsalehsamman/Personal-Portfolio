@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { onTransition } from "@/lib/nav-bus";
+import { Logo } from "@/components/ui/Logo";
 
 /** A quick wipe between routes: cover → navigate → reveal. Switching the language skips it. */
 export function Curtain() {
@@ -42,9 +43,7 @@ export function Curtain() {
       className="pointer-events-none fixed inset-0 z-[80] grid place-items-center bg-[radial-gradient(circle_at_30%_30%,#123d3a,transparent_60%),radial-gradient(circle_at_70%_70%,#231c52,transparent_55%)] bg-bg"
       style={{ clipPath: "inset(100% 0 0 0)" }}
     >
-      <span className="font-display text-6xl font-bold tracking-tight text-fg/90" dir="ltr">
-        MS<span className="text-accent">.</span>
-      </span>
+      <Logo className="h-16 w-auto" />
     </div>
   );
 }

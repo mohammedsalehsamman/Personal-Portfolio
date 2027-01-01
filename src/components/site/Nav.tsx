@@ -2,9 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { profile } from "@/content/profile";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { gsap } from "@/lib/gsap";
+import { Logo } from "@/components/ui/Logo";
 import { TransitionLink } from "./TransitionLink";
 
 export function Nav({ lang }: { lang: Locale }) {
@@ -35,8 +37,8 @@ export function Nav({ lang }: { lang: Locale }) {
   return (
     <header ref={bar} className="pointer-events-none fixed inset-x-0 top-0 z-50 before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-28 before:bg-gradient-to-b before:from-bg before:via-bg/80 before:to-transparent *:pointer-events-auto">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 py-4 sm:px-8" aria-label="Primary">
-        <TransitionLink href={`/${lang}`} className="font-display text-xl font-bold tracking-tight" data-magnetic dir="ltr">
-          MS<span className="text-accent">.</span>
+        <TransitionLink href={`/${lang}`} className="-m-2 p-2" aria-label={profile.shortName[lang]} data-magnetic>
+          <Logo className="h-6 w-auto" />
         </TransitionLink>
         <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-bg/40 px-3 py-2 backdrop-blur-md min-[390px]:gap-5 min-[390px]:px-5 sm:gap-7">
           <TransitionLink href={`/${lang}/work`} className={link} aria-current={pathname === `/${lang}/work` ? "page" : undefined}>
