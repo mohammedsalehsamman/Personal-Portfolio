@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
   cacheComponents: true,
   partialPrefetching: true,
+  // Vercel once restored a build cache from before the redesign and shipped its old stylesheet with the new pages.
+  experimental: { turbopackFileSystemCacheForBuild: false },
   turbopack: {
     rules: {
       "*.css": {
