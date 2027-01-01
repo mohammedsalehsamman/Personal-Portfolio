@@ -330,16 +330,17 @@ function monogram(n: number) {
   return c.done();
 }
 
-export const generators = [neural, bloom, candles, graph, globe, chain, knot, monogram];
+/** Same order as SHAPES in scene-state.ts: the order in which the home page walks through them. */
+export const generators = [neural, bloom, globe, chain, graph, candles, knot, monogram];
 
 /** Per-shape palette: [base, highlight, sparkle]. */
 export const palettes: [string, string, string][] = [
   ["#3fd6c1", "#8b7bff", "#ffffff"], // neural
   ["#c2456b", "#ff9fb8", "#fff4f0"], // bloom (Belle burgundy & rose)
-  ["#e0a43a", "#4fe39a", "#fff1c9"], // candles (gold & green)
-  ["#6c5cff", "#56c8ff", "#ffffff"], // graph
   ["#2bb6d9", "#7cf2d4", "#ffffff"], // globe
   ["#8b7bff", "#3fd6c1", "#e9e5ff"], // chain
+  ["#6c5cff", "#56c8ff", "#ffffff"], // graph
+  ["#e0a43a", "#4fe39a", "#fff1c9"], // candles (gold & green)
   ["#3fd6c1", "#c7f9ee", "#8b7bff"], // knot
   ["#7cf2d4", "#8b7bff", "#ffffff"], // monogram
 ];

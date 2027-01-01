@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { IBM_Plex_Sans_Arabic, Inter, Space_Grotesk } from "next/font/google";
 import { isLocale, locales } from "@/content/types";
 import { profile } from "@/content/profile";
@@ -26,10 +27,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s · ${profile.name[lang]}` },
-    description: profile.summary.ai[lang],
+    description: profile.metaDescription[lang],
     authors: [{ name: profile.name.en, url: SITE_URL }],
-    openGraph: { siteName: profile.name[lang], title, description: profile.summary.ai[lang] },
-    twitter: { card: "summary_large_image", title },
+    creator: profile.name.en,
+    openGraph: { siteName: profile.name[lang] },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -42,7 +44,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={lang === "ar" ? "rtl" : "ltr"}
       className={`${inter.variable} ${display.variable} ${arabic.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: no cookies. The script exists only on Vercel, so other builds leave it out. */}
+        {process.env.VERCEL ? <Analytics /> : null}
+      </body>
     </html>
   );
 }

@@ -11,7 +11,7 @@ const { projects } = await import("../src/content/projects.ts");
 const { caseStudies } = await import("../src/content/case-studies.ts");
 // same rule as src/content/work-pages.ts (imported files there use extensionless paths Node cannot load)
 const workPageSlugs = projects.filter((p) => p.slug in caseStudies || (p.images?.length ?? 0) > 0).map((p) => p.slug);
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mss--portfolio.vercel.app").replace(/\/$/, "");
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohammedsamman.com").replace(/\/$/, "");
 
 /** Cut at the last sentence end that fits, else at a word boundary with an ellipsis. */
 const fit = (text, max) => {
@@ -35,13 +35,14 @@ const index = [];
 for (const p of projects) {
   const dir = path.join(KIT, p.slug);
   await mkdir(path.join(dir, "screens"), { recursive: true });
-  const screens = (await readdir(path.join(dir, "screens"))).filter((f) => /\.(png|jpe?g)$/i.test(f));
+  const screens = (await readdir(path.join(dir, "screens"))).filter((f) => /\.(png|jpe?g|webp|mp4)$/i.test(f));
   const page = workPageSlugs.includes(p.slug);
-  const github = p.links?.find((l) => l.href.includes("github.com"))?.href;
+  const github = p.privateSource ? undefined : p.links?.find((l) => l.href.includes("github.com"))?.href;
   const en = describe(p, "en");
   const ar = describe(p, "ar");
   const skills = p.stack.slice(0, 5).join(", ");
-  const alt = (f) => p.images?.find((i) => path.basename(i.src, ".webp") === path.basename(f).replace(/\.\w+$/, ""))?.alt;
+  const same = (src, f) => src && path.basename(src).replace(/\.\w+$/, "") === f.replace(/\.\w+$/, "");
+  const alt = (f) => p.images?.find((i) => same(i.src, f) || same(i.srcAr, f))?.alt ?? (same(p.video?.src, f) ? p.video.alt : undefined);
 
   const links = [
     p.live && `- Live: ${p.live}`,
@@ -70,7 +71,7 @@ ${en.length ? en.map((t) => `- ${t}`).join("\n") : "_No long description yet._"}
 
 ## الوصف (AR)
 ${ar.length ? ar.map((t) => `- ${t}`).join("\n") : "_لا يوجد وصف مفصّل بعد._"}
-${p.metrics.length ? `\n## Numbers (each one traced to a file in the repo)\n${p.metrics.map((m) => `- **${m.value}** ${m.label.en} · ${m.label.ar}`).join("\n")}\n` : ""}
+${p.metrics.length ? `\n## Numbers (each one traced to a file in the repo)\n${p.metrics.map((m) => `- **${m.value}** ${m.label.en} · ${m.label.ar}${m.note ? ` (${m.note.en})` : ""}`).join("\n")}\n` : ""}
 ## Screens (originals in \`screens/\`, site copies in \`portfolio-v2/public/work/${p.slug}/\`)
 ${screens.length ? screens.map((f) => `- \`screens/${f}\`${alt(f) ? ` — ${alt(f).en}` : " — not used on the site"}`).join("\n") : "- None yet."}
 
@@ -79,7 +80,7 @@ ${screens.length ? screens.map((f) => `- \`screens/${f}\`${alt(f) ? ` — ${alt(
 ## Ready to paste
 
 ### Upwork / Fiverr portfolio item (EN)
-**Title:** ${fit(p.name.en + " — " + p.tagline.en, 70)}
+**Title:** ${fit(p.name.en + ": " + p.tagline.en, 70)}
 
 **Role:** ${p.role?.en ?? "Designed and built it end to end"}
 
@@ -89,7 +90,7 @@ ${fit([p.tagline.en + ".", ...en].join(" "), 600)}
 **Skills:** ${skills}
 ${p.live ? `\n**Link:** ${p.live}\n` : page ? `\n**Link:** ${SITE}/en/work/${p.slug}\n` : ""}
 ### معرض أعمال مستقل / خمسات (AR)
-**العنوان:** ${fit(p.name.ar + " — " + p.tagline.ar, 90)}
+**العنوان:** ${fit(p.name.ar + ": " + p.tagline.ar, 90)}
 
 **الوصف:**
 ${fit([p.tagline.ar + ".", ...ar].join(" "), 900)}

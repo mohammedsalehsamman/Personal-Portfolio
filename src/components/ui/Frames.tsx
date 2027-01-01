@@ -1,8 +1,8 @@
 import Image from "next/image";
-import type { ProjectImage, Locale } from "@/content/types";
+import type { Locale, Metric, ProjectImage } from "@/content/types";
+import { imageSrc } from "@/lib/site";
 
-/** `wide` is for a frame that spans the whole container: a shorter ratio keeps it inside the viewport. */
-export function BrowserFrame({ url, wide = false, children }: { url: string; wide?: boolean; children: React.ReactNode }) {
+export function BrowserFrame({ url, children }: { url: string; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e15] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
       <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3" dir="ltr">
@@ -11,7 +11,7 @@ export function BrowserFrame({ url, wide = false, children }: { url: string; wid
         <span className="size-2.5 rounded-full bg-[#28c840]" />
         <span className="ms-3 truncate rounded-full bg-white/5 px-3 py-0.5 font-mono text-[11px] text-muted">{url}</span>
       </div>
-      <div className={`relative aspect-[16/10] overflow-hidden ${wide ? "md:aspect-[21/9]" : ""}`}>{children}</div>
+      <div className="relative aspect-[16/10] overflow-hidden">{children}</div>
     </div>
   );
 }
@@ -19,20 +19,22 @@ export function BrowserFrame({ url, wide = false, children }: { url: string; wid
 export function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative aspect-[9/19.5] w-full max-w-[270px] overflow-hidden rounded-[2.4rem] border-[7px] border-[#1a1e28] bg-black shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)]">
-      <span className="absolute top-2 left-1/2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black" />
       {children}
     </div>
   );
 }
 
-export function FramedImage({ image, lang, url, priority }: { image: ProjectImage; lang: Locale; url: string; priority?: boolean }) {
+/** `wide`: the picture spans the whole page column (the first one of a work page) instead of half of it. */
+export function FramedImage({ image, lang, url, priority, wide }: { image: ProjectImage; lang: Locale; url: string; priority?: boolean; wide?: boolean }) {
+  const src = imageSrc(image, lang);
+  const sizes = wide ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 1024px) 50vw, 100vw";
   const img = (
     <Image
-      src={image.src}
+      src={src}
       alt={image.alt[lang]}
       fill
-      priority={priority}
-      sizes={image.frame === "phone" ? "270px" : "(min-width: 1024px) 50vw, 100vw"}
+      preload={priority}
+      sizes={image.frame === "phone" ? "270px" : sizes}
       className="object-cover object-top"
     />
   );
@@ -42,15 +44,32 @@ export function FramedImage({ image, lang, url, priority }: { image: ProjectImag
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
       <Image
-        src={image.src}
+        src={src}
         alt={image.alt[lang]}
         width={1600}
         height={1000}
-        priority={priority}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        className="mx-auto block h-auto max-h-[640px] w-auto max-w-full object-contain"
+        preload={priority}
+        sizes={sizes}
+        className={`mx-auto block h-auto max-w-full object-contain ${wide ? "max-h-[780px] w-full" : "max-h-[640px] w-auto"}`}
       />
     </div>
+  );
+}
+
+/** The numbers of a project. How each one was measured is on its work page. */
+export function Metrics({ metrics, lang, className = "" }: { metrics: Metric[]; lang: Locale; className?: string }) {
+  if (!metrics.length) return null;
+  return (
+    <dl className={`grid grid-cols-2 gap-x-8 gap-y-5 ${className}`}>
+      {metrics.map((m) => (
+        <div key={m.label.en} data-reveal className="flex flex-col-reverse justify-end gap-1 border-t border-white/10 pt-3">
+          <dt className="text-sm leading-snug text-muted">{m.label[lang]}</dt>
+          <dd data-count dir="ltr" className="font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl rtl:text-right">
+            {m.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

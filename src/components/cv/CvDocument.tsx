@@ -1,11 +1,15 @@
 import { profile } from "@/content/profile";
 import { cvLabels } from "@/content/ui";
 import type { CvVariant, L, Link, Locale } from "@/content/types";
+import { Bidi } from "@/components/ui/Bidi";
 import { getCv } from "@/lib/cv";
 
 /** In RTL lines, keep Latin terms like "Walk-Forward" from splitting at the hyphen. */
 const keepTerms = (s: string, lang: Locale) =>
   lang === "ar" ? s.replace(/([A-Za-z0-9])-(?=[A-Za-z0-9])/g, "$1‑") : s;
+
+/** Text of the CV: in Arabic every Latin name or number keeps its own order. */
+const Text = ({ s, lang }: { s: string; lang: Locale }) => <Bidi text={keepTerms(s, lang)} lang={lang} />;
 
 const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -39,8 +43,13 @@ function Entry({
     <article className="cv-entry">
       <header>
         <h3>
-          {title}
-          {subtitle && <span className="cv-sub"> — {subtitle}</span>}
+          <Text s={title} lang={lang} />
+          {subtitle && (
+            <span className="cv-sub">
+              {" — "}
+              <Text s={subtitle} lang={lang} />
+            </span>
+          )}
           {links?.map((l) => (
             <a key={l.href} href={l.href} className="cv-inline-link">
               {short(l.href)}
@@ -56,7 +65,9 @@ function Entry({
       )}
       <ul>
         {bullets.map((b) => (
-          <li key={b.en}>{keepTerms(b[lang], lang)}</li>
+          <li key={b.en}>
+            <Text s={b[lang]} lang={lang} />
+          </li>
         ))}
       </ul>
     </article>
@@ -65,7 +76,7 @@ function Entry({
 
 export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant }) {
   const cv = getCv(variant);
-  const t = (l: L) => keepTerms(l[lang], lang);
+  const t = (l: L) => <Text s={l[lang]} lang={lang} />;
 
   return (
     <main className="cv-sheet" data-variant={variant}>
@@ -86,43 +97,43 @@ export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant
         </p>
       </header>
 
-      <Section title={t(cvLabels.summary)}>
+      <Section title={cvLabels.summary[lang]}>
         <p className="cv-summary">{t(profile.summary[variant])}</p>
       </Section>
 
-      <Section title={t(cvLabels.experience)}>
+      <Section title={cvLabels.experience[lang]}>
         {cv.experience.map((e) => (
           <Entry
             key={e.id}
             lang={lang}
-            title={`${t(e.role)} — ${t(e.org)}`}
-            period={t(e.period)}
+            title={`${e.role[lang]} — ${e.org[lang]}`}
+            period={e.period[lang]}
             links={e.links}
             bullets={e.bullets.map((b) => b.text)}
           />
         ))}
       </Section>
 
-      <Section title={t(cvLabels.graduation)}>
+      <Section title={cvLabels.graduation[lang]}>
         {cv.graduation.map((p) => (
           <Entry
             key={p.slug}
             lang={lang}
-            title={t(p.name)}
-            subtitle={t(p.tagline)}
+            title={p.name[lang]}
+            subtitle={(p.cvTagline ?? p.tagline)[lang]}
             period={p.period}
             bullets={p.bullets.map((b) => b.text)}
           />
         ))}
       </Section>
 
-      <Section title={t(cvLabels.projects)}>
+      <Section title={cvLabels.projects[lang]}>
         {cv.projects.map((p) => (
           <Entry
             key={p.slug}
             lang={lang}
-            title={t(p.name)}
-            subtitle={t(p.tagline)}
+            title={p.name[lang]}
+            subtitle={(p.cvTagline ?? p.tagline)[lang]}
             period={p.period}
             bullets={p.bullets.map((b) => b.text)}
           />
@@ -130,7 +141,7 @@ export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant
       </Section>
 
       {cv.oneLiners.length > 0 && (
-        <Section title={t(cvLabels.additional)}>
+        <Section title={cvLabels.additional[lang]}>
           <ul className="cv-oneliners">
             {cv.oneLiners.map((l) => (
               <li key={l.en}>{t(l)}</li>
@@ -139,7 +150,7 @@ export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant
         </Section>
       )}
 
-      <Section title={t(cvLabels.skills)}>
+      <Section title={cvLabels.skills[lang]}>
         <dl className="cv-skills">
           {cv.skills.map((g) => (
             <div key={g.title.en}>
@@ -150,7 +161,7 @@ export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant
         </dl>
       </Section>
 
-      <Section title={t(cvLabels.education)}>
+      <Section title={cvLabels.education[lang]}>
         <article className="cv-entry">
           <header>
             <h3>
@@ -162,8 +173,8 @@ export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant
         </article>
       </Section>
 
-      <Section title={t(cvLabels.languages)}>
-        <p>{profile.languages.map(t).join(" · ")}</p>
+      <Section title={cvLabels.languages[lang]}>
+        <p>{profile.languages.map((l) => l[lang]).join(" · ")}</p>
       </Section>
     </main>
   );

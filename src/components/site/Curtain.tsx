@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { onTransition } from "@/lib/nav-bus";
 
-/** Full-screen wipe between routes: cover → navigate → reveal. */
+/** A quick wipe between routes: cover → navigate → reveal. Switching the language skips it. */
 export function Curtain() {
   const el = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -23,7 +23,7 @@ export function Curtain() {
         gsap.fromTo(
           el.current,
           { clipPath: "inset(100% 0 0 0)" },
-          { clipPath: "inset(0% 0 0 0)", duration: 0.7, ease: "expo.inOut", onComplete: () => router.push(href) },
+          { clipPath: "inset(0% 0 0 0)", duration: 0.34, ease: "power3.inOut", onComplete: () => router.push(href) },
         );
       }),
     [router],
@@ -32,7 +32,7 @@ export function Curtain() {
   useEffect(() => {
     if (!covering.current || !el.current) return;
     covering.current = false;
-    gsap.to(el.current, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut", delay: 0.15 });
+    gsap.to(el.current, { clipPath: "inset(0 0 100% 0)", duration: 0.5, ease: "power3.inOut", delay: 0.05 });
   }, [pathname]);
 
   return (

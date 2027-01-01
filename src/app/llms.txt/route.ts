@@ -1,0 +1,29 @@
+import { categories } from "@/content/types";
+import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
+import { ui } from "@/content/ui";
+import { SITE_URL } from "@/lib/site";
+
+/** A plain-text map of the site for language models (llmstxt.org). */
+export function GET() {
+  const sections = categories.map((c) => {
+    const items = projects.filter((p) => p.categories[0] === c);
+    return `## ${ui.categories[c].en}\n\n${items.map((p) => `- [${p.name.en}](${SITE_URL}/en/work/${p.slug}): ${p.tagline.en}.${p.live ? ` Live: ${p.live}` : ""}`).join("\n")}`;
+  });
+  const text = `# ${profile.name.en} (${profile.name.ar})
+
+> ${profile.role.en} in Damascus, Syria. ${profile.metaDescription.en}
+
+Every page exists in English (/en) and Arabic (/ar). Numbers on a project page state how they were measured.
+
+${sections.join("\n\n")}
+
+## Contact
+
+- Email: ${profile.email}
+- GitHub: ${profile.links.github}
+- LinkedIn: ${profile.links.linkedin}
+- CV (PDF): ${SITE_URL}/cv/Mohammed_Saleh_Samman_CV_Backend_Engineer.pdf
+`;
+  return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

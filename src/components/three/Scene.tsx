@@ -2,8 +2,6 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
-import { Bloom, ChromaticAberration, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { generators, palettes, rng } from "@/lib/shapes";
@@ -88,12 +86,14 @@ const damp = (a: number, b: number, lambda: number, dt: number) => a + (b - a) *
 function readChapter(narrow: boolean) {
   const vh = window.innerHeight;
   const center = vh / 2;
-  const els = Array.from(document.querySelectorAll<HTMLElement>("[data-shape]"));
+  // pages that Next.js keeps hidden in the background have no height
+  const els = Array.from(document.querySelectorAll<HTMLElement>("[data-shape]")).filter((el) => el.offsetHeight > 0);
   if (!els.length) return null;
   const pts = els.map((el) => {
     const r = el.getBoundingClientRect();
     return {
       c: r.top + r.height / 2,
+      seen: Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)),
       shape: Number(el.dataset.shape),
       offset: Number(el.dataset.offset ?? 0),
       dim: Number(el.dataset.dim ?? 1),
@@ -107,13 +107,16 @@ function readChapter(narrow: boolean) {
   const raw = a === b || center <= a.c ? 0 : (center - a.c) / (b.c - a.c);
   const t = smooth(0.2, 0.8, raw);
   const mix = (x: number, y: number) => x + (y - x) * t;
-  return { shape: mix(a.shape, b.shape), offset: mix(a.offset, b.offset), dim: mix(a.dim, b.dim), y: mix(a.y, b.y) };
+  // Brightness follows what is on screen, so a long section of text is calm from its first line.
+  const seen = pts.reduce((sum, p) => sum + p.seen, 0);
+  const dim = seen ? pts.reduce((sum, p) => sum + p.dim * p.seen, 0) / seen : mix(a.dim, b.dim);
+  return { shape: mix(a.shape, b.shape), offset: mix(a.offset, b.offset), dim, y: mix(a.y, b.y) };
 }
 
 // Camera stops per shape; the camera glides along a spline through them.
 const cameraStops = [
-  [0, 0, 9.2], [0.8, 0.4, 8.2], [-0.4, 1.7, 8.6], [0.4, -0.4, 8.2],
-  [0, 0.4, 9.6], [1.6, 1.0, 8.4], [-0.4, 0.2, 7.4], [0, 0, 9.4],
+  [0, 0, 9.2], [0.8, 0.4, 8.2], [0, 0.4, 9.6], [1.6, 1.0, 8.4],
+  [0.4, -0.4, 8.2], [-0.4, 1.7, 8.6], [-0.4, 0.2, 7.4], [0, 0, 9.4],
 ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
 const cameraPath = new THREE.CatmullRomCurve3(cameraStops, false, "centripetal");
 
@@ -127,7 +130,7 @@ const colorsC = palettes.map((p) => new THREE.Color(p[2]));
 function Particles({ count }: { count: number }) {
   const group = useRef<THREE.Group>(null);
   const points = useRef<THREE.Points>(null);
-  const live = useRef({ morph: 0, offset: 0, dim: 1, y: 0, mouse: new THREE.Vector3(99, 99, 0), strength: 0 });
+  const live = useRef({ morph: 0, offset: 0, dim: 0, y: 0, mouse: new THREE.Vector3(99, 99, 0), strength: 0 });
 
   const geometry = useMemo(() => {
     const g = new THREE.BufferGeometry();
@@ -155,7 +158,7 @@ function Particles({ count }: { count: number }) {
           uTime: { value: 0 },
           uSize: { value: 70 },
           uPixelRatio: { value: 1 },
-          uDim: { value: 1 },
+          uDim: { value: 0 },
           uTextSide: { value: 0 },
           uMouse: { value: new THREE.Vector3(99, 99, 0) },
           uMouseStrength: { value: 0 },
@@ -168,8 +171,6 @@ function Particles({ count }: { count: number }) {
   );
 
   useEffect(() => {
-    sceneState.ready = true;
-    window.dispatchEvent(new Event("scene:ready"));
     return () => {
       geometry.dispose();
       material.dispose();
@@ -189,7 +190,7 @@ function Particles({ count }: { count: number }) {
     const lam = instant ? 1000 : 3.2;
     L.morph = damp(L.morph, target.shape, lam, d);
     L.offset = damp(L.offset, narrow ? 0 : target.offset, lam, d);
-    L.dim = damp(L.dim, narrow ? Math.min(target.dim, 0.55) : target.dim, lam, d);
+    L.dim = damp(L.dim, narrow ? target.dim * 0.3 : target.dim, instant ? 1000 : 1.6, d);
     L.y = damp(L.y, target.y, lam, d);
 
     const u = mat.uniforms;
@@ -280,22 +281,14 @@ export default function Scene() {
     <Canvas
       className="!fixed inset-0 -z-10"
       style={{ position: "fixed", pointerEvents: "none" }}
-      dpr={high ? [1, 1.75] : [1, 1.25]}
+      dpr={high ? [1, 1.5] : [1, 1.25]}
       camera={{ fov: 45, position: [0, 0, 9.2], near: 0.1, far: 100 }}
       gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
       aria-hidden
     >
       <PerformanceMonitor onDecline={() => setTier("low")} />
-      <Particles key={tier} count={high ? 42000 : 16000} />
-      <Stars count={high ? 1400 : 600} />
-      {high && (
-        <EffectComposer multisampling={0}>
-          <Bloom intensity={0.5} luminanceThreshold={0.35} luminanceSmoothing={0.3} mipmapBlur />
-          <ChromaticAberration offset={new THREE.Vector2(0.0006, 0.0008)} radialModulation={false} modulationOffset={0} blendFunction={BlendFunction.NORMAL} />
-          <Vignette eskil={false} offset={0.2} darkness={0.75} />
-          <Noise opacity={0.035} blendFunction={BlendFunction.SOFT_LIGHT} />
-        </EffectComposer>
-      )}
+      <Particles key={tier} count={high ? 26000 : 11000} />
+      <Stars count={high ? 1000 : 400} />
     </Canvas>
   );
 }

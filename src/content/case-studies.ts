@@ -18,8 +18,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: { en: "The server owns every price", ar: "الخادم يملك كل سعر" },
         body: {
-          en: "The app shows an instant estimate using the same rules, then the server's quote replaces it 400 ms after the last change. The client never sends a price, so tampering is impossible and estimates still feel instant.",
-          ar: "يعرض التطبيق تقديراً فورياً بالقواعد نفسها، ثم يستبدله عرض الخادم بعد 400ms من آخر تعديل. العميل لا يرسل أي سعر، فيستحيل التلاعب بينما يبقى الإحساس فورياً.",
+          en: "The app shows an instant estimate using the same rules, then the server's quote replaces it 400 ms after the last change. The client never sends a price, so there is no price in the request to tamper with, and estimates still feel instant.",
+          ar: "يعرض التطبيق تقديراً فورياً بالقواعد نفسها، ثم يستبدله عرض الخادم بعد 400ms من آخر تعديل. لا يرسل التطبيق أي سعر، فلا يوجد في الطلب سعر يمكن التلاعب به، ويبقى الإحساس فورياً.",
         },
       },
       {
@@ -34,6 +34,116 @@ export const caseStudies: Record<string, CaseStudy> = {
         body: {
           en: "Maps without Google, bundled fonts, order tracking that polls every minute instead of trusting push, Arabic search normalisation, and a choice between Arabic and Western digits.",
           ar: "خرائط بدون Google، وخطوط مضمّنة في التطبيق، وتتبّع للطلب يتحقق كل دقيقة بدل الاعتماد على الإشعارات، وتطبيع للبحث العربي، وخيار بين الأرقام العربية والغربية.",
+        },
+      },
+    ],
+  },
+  "mss-airlines": {
+    problem: {
+      en: "Airline booking looks simple until two people want the last seat in the same second, a payment answers twice, or a passenger changes a trip that is already ticketed. I invented an airline to build that hard part properly, and gave it a website worth flying on.",
+      ar: "يبدو حجز الطيران بسيطاً إلى أن يطلب شخصان المقعد الأخير في الثانية نفسها، أو يصل ردّ الدفع مرتين، أو يغيّر مسافر رحلة صدرت تذكرتها. اخترعت شركة طيران لأبني هذا الجزء الصعب كما يجب، وأعطيتها موقعاً يستحق السفر.",
+    },
+    flow: [
+      { label: { en: "Website", ar: "الموقع" }, detail: { en: "Next.js 16 in Arabic and English: departure film, 3D cabin, globe and the sale", ar: "Next.js 16 بالعربية والإنجليزية: فيلم الإقلاع والمقصورة ثلاثية الأبعاد والكرة الأرضية والبيع" } },
+      { label: { en: "The door", ar: "البوابة" }, detail: { en: "Caddy and django-ninja: the only code that knows HTTP", ar: "Caddy وdjango-ninja: الشيفرة الوحيدة التي تعرف HTTP" } },
+      { label: { en: "Offers and orders", ar: "العروض والطلبات" }, detail: { en: "Fares, one offer per trip, and the way from a held seat to a ticket", ar: "الأسعار، وعرض واحد لكل رحلة، والطريق من المقعد المحجوز إلى التذكرة" } },
+      { label: { en: "PostgreSQL 17", ar: "PostgreSQL 17" }, detail: { en: "Seats, money and history change inside transactions", ar: "المقاعد والمال والسجل تتغيّر داخل معاملات" } },
+      { label: { en: "Workers", ar: "عمّال الخلفية" }, detail: { en: "Celery on Valkey for mails, receipts, timers and expired holds", ar: "Celery مع Valkey للبريد والإيصالات والمؤقتات والحجوزات المنتهية" } },
+      { label: { en: "Simulated payment", ar: "دفع محاكى" }, detail: { en: "A demo provider with its own page and messages; no field asks for a card", ar: "مزوّد تجريبي بصفحته ورسائله؛ ولا حقل يطلب بطاقة" } },
+    ],
+    decisions: [
+      {
+        title: { en: "The last seat is sold once", ar: "المقعد الأخير يُباع مرة واحدة" },
+        body: {
+          en: "Inventory is counted in the database, not in the page. In the test, 200 buyers ask for the last seat at the same moment: one gets an order, 199 get a clear answer, and the books still add up.",
+          ar: "يُحسب المخزون في قاعدة البيانات لا في الصفحة. في الاختبار يطلب 200 مشترٍ المقعد الأخير في اللحظة نفسها: واحد يحصل على طلب، و199 على جواب واضح، وتبقى الحسابات مضبوطة.",
+        },
+      },
+      {
+        title: { en: "One seat file for everything", ar: "ملف مقاعد واحد لكل شيء" },
+        body: {
+          en: "484 seats are described once. Blender builds the cabin from that file, and the 3D view, the 2D map, the server and the tests read it too, so the seat you click is the seat that is sold.",
+          ar: "وُصفت 484 مقعداً مرة واحدة. يبني Blender المقصورة من هذا الملف، ويقرؤه العرض ثلاثي الأبعاد والمخطط المسطّح والخادم والاختبارات، فالمقعد الذي تنقره هو الذي يُباع.",
+        },
+      },
+      {
+        title: { en: "3D is optional", ar: "البعد الثالث اختياري" },
+        body: {
+          en: "The whole sale works by keyboard, by touch and without WebGL, in both languages. 395 browser tests on nine kinds of screen keep it that way.",
+          ar: "يعمل البيع كاملاً بلوحة المفاتيح وباللمس وبلا WebGL وباللغتين. ويحافظ على ذلك 395 اختبار متصفح على تسعة أنواع من الشاشات.",
+        },
+      },
+    ],
+  },
+  "mss-suite": {
+    problem: {
+      en: "Small things eat a developer's day: a sentence typed in the wrong layout, a project that will not start, a slow request, an index nobody dares to add, a page that broke on phones. The tools for them are often cloud services, in English only, or ask you to trust a score.",
+      ar: "تأكل الأشياء الصغيرة يوم المطوّر: جملة كُتبت بلغة خاطئة، ومشروع لا يعمل، وطلب بطيء، وفهرس لا يجرؤ أحد على إضافته، وصفحة تعطّلت على الهاتف. وأدواتها غالباً خدمات سحابية، أو بالإنجليزية فقط، أو تطلب منك أن تثق بدرجة.",
+    },
+    flow: [
+      { label: { en: "KeyFlow", ar: "KeyFlow" }, detail: { en: "Write: fixes the wrong keyboard layout in place", ar: "اكتب: يصحّح لغة لوحة المفاتيح في مكانها" } },
+      { label: { en: "DevDock", ar: "DevDock" }, detail: { en: "Launch: explains why a project will not start, then starts it", ar: "شغّل: يوضّح لماذا لا يعمل المشروع ثم يشغّله" } },
+      { label: { en: "TraceLab", ar: "TraceLab" }, detail: { en: "Follow: shows the step that made a request slow", ar: "تتبّع: يبيّن الخطوة التي أبطأت الطلب" } },
+      { label: { en: "DataLens", ar: "DataLens" }, detail: { en: "Prove: measures an index in a lab before the real database", ar: "أثبت: يقيس الفهرس في مختبر قبل قاعدة البيانات الحقيقية" } },
+      { label: { en: "WebAudit", ar: "WebAudit" }, detail: { en: "Check: compares every page with the design you approved", ar: "افحص: يقارن كل صفحة بالتصميم الذي اعتمدته" } },
+      { label: { en: "RepoLens", ar: "RepoLens" }, detail: { en: "Understand: shows what a change could reach", ar: "افهم: يوضّح إلى أين قد يصل التغيير" } },
+    ],
+    decisions: [
+      {
+        title: { en: "Your computer is the server", ar: "جهازك هو الخادم" },
+        body: {
+          en: "No account and no cloud. Data stays in local files, passwords go to Windows Credential Manager, and every product page says exactly when its app uses the network.",
+          ar: "لا حساب ولا سحابة. تبقى البيانات في ملفات محلية، وكلمات المرور في Windows Credential Manager، وتذكر صفحة كل منتج متى يستخدم الشبكة بالضبط.",
+        },
+      },
+      {
+        title: { en: "Evidence before advice", ar: "الدليل قبل النصيحة" },
+        body: {
+          en: "A finding opens the file, span, plan or screenshot it is based on. Fixed rules decide, not a language model, and what could not be checked is called unknown.",
+          ar: "تفتح كل نتيجة الملف أو المقطع أو الخطة أو اللقطة التي بُنيت عليها. والقرار لقواعد ثابتة لا لنموذج لغوي، وما تعذّر فحصه يُسمّى «غير معروف».",
+        },
+      },
+      {
+        title: { en: "Nothing runs without a yes", ar: "لا شيء يعمل دون موافقة" },
+        body: {
+          en: "DevDock shows a command before it runs, and the approval belongs to that exact command. Repairs are previewed, backed up and reversible. DataLens creates an index only in its lab, after you confirm.",
+          ar: "يعرض DevDock الأمر قبل تشغيله، والموافقة مرتبطة بالأمر نفسه. وتُعايَن الإصلاحات وتُنسخ احتياطياً ويمكن التراجع عنها. ولا ينشئ DataLens فهرساً إلا في مختبره وبعد موافقتك.",
+        },
+      },
+    ],
+  },
+  "aspu-insight": {
+    problem: {
+      en: "A university research office receives papers in Arabic and English, checks them, and passes them through editors, committees and reviewers. Done by mail and by hand, this is slow and hard to follow. I worked on the backend and on three of the AI services.",
+      ar: "يستقبل مكتب البحث العلمي في الجامعة أبحاثاً بالعربية والإنجليزية، ويفحصها، ويمرّرها عبر المحرّرين واللجان والمحكّمين. وحين يجري ذلك بالبريد واليد يصبح بطيئاً وصعب المتابعة. عملت على النظام الخلفي وعلى ثلاث من خدمات الذكاء الاصطناعي.",
+    },
+    flow: [
+      { label: { en: "Accounts", ar: "الحسابات" }, detail: { en: "Registration, OTP, email verification and roles (my work)", ar: "التسجيل ورمز التحقق وتأكيد البريد والأدوار (من عملي)" } },
+      { label: { en: "Submission", ar: "التقديم" }, detail: { en: "PDF and DOCX papers through a DRF API", ar: "أبحاث PDF وDOCX عبر واجهة DRF" } },
+      { label: { en: "AI checks", ar: "فحوص الذكاء الاصطناعي" }, detail: { en: "IEEE checker, claim-to-evidence and metadata quality (my work); plagiarism and reviewer recommendation (teammate)", ar: "مدقّق IEEE والادعاءات والأدلة وجودة البيانات الوصفية (من عملي)؛ وكشف الانتحال وتوصية المحكّمين (عمل الفريق)" } },
+      { label: { en: "Review workflow", ar: "مسار التحكيم" }, detail: { en: "Editor and assistant editor (my work) with committees and reviewers", ar: "المحرّر والمحرّر المساعد (من عملي) مع اللجان والمحكّمين" } },
+      { label: { en: "Notifications", ar: "الإشعارات" }, detail: { en: "In the app, by email, WebSocket and push, with preferences (my work)", ar: "داخل التطبيق وبالبريد وWebSocket وPush مع تفضيلات (من عملي)" } },
+    ],
+    decisions: [
+      {
+        title: { en: "An IEEE checker that reads the paper", ar: "مدقّق IEEE يقرأ البحث نفسه" },
+        body: {
+          en: "It parses PDF and DOCX files, matches every citation in the text to its reference, checks sections and format, and looks up DOIs in Crossref. The reviewer gets a list of what to fix.",
+          ar: "يحلّل ملفات PDF وDOCX، ويطابق كل استشهاد في النص مع مرجعه، ويفحص الأقسام والتنسيق، ويبحث عن معرّفات DOI في Crossref. ويحصل المحكّم على قائمة بما يجب إصلاحه.",
+        },
+      },
+      {
+        title: { en: "Claims linked to their evidence", ar: "ادعاءات مربوطة بأدلتها" },
+        body: {
+          en: "Existing models do the work: zero-shot classification separates claims from evidence, and sentence embeddings link each claim to the sentences that support it, in Arabic and English. I did not train a model for it.",
+          ar: "تقوم بالعمل نماذج جاهزة: يفصل التصنيف دون تدريب مسبق (Zero-shot) الادعاءات عن الأدلة، وتربط التضمينات الدلالية كل ادعاء بالجمل التي تدعمه، بالعربية والإنجليزية. ولم أدرّب نموذجاً لهذا الغرض.",
+        },
+      },
+      {
+        title: { en: "A score you can explain", ar: "درجة يمكن شرحها" },
+        body: {
+          en: "Metadata quality is the sum of 10 weighted dimensions such as keywords, the structure of the abstract and author information. The author sees which one is missing instead of a single unexplained number.",
+          ar: "جودة البيانات الوصفية مجموع 10 أبعاد موزونة مثل الكلمات المفتاحية وبنية الملخّص ومعلومات الباحث. ويرى الباحث ما ينقصه بدل رقم واحد بلا تفسير.",
         },
       },
     ],
@@ -60,53 +170,17 @@ export const caseStudies: Record<string, CaseStudy> = {
         },
       },
       {
-        title: { en: "A backtester that can't cheat", ar: "اختبار رجعي لا يمكنه الغش" },
+        title: { en: "A backtester with pessimistic rules", ar: "اختبار رجعي بقواعد متشائمة" },
         body: {
-          en: "Fills happen at bid/ask on one-minute bars, the stop is assumed hit first when a bar touches both levels, spread follows an hour-of-week model, and slippage, commission and Monte Carlo drawdown are included. Look-ahead tests guard 9 strategies.",
-          ar: "التنفيذ على Bid/Ask بشموع الدقيقة، ويُفترض ضرب وقف الخسارة أولاً عند لمس المستويين، والسبريد يتبع نموذجاً حسب ساعة الأسبوع، مع احتساب الانزلاق والعمولة والسحب بـ Monte Carlo. واختبارات التسرّب تحمي 9 استراتيجيات.",
+          en: "Fills happen at bid/ask on one-minute bars, the stop is assumed hit first when a bar touches both levels, spread follows an hour-of-week model, and slippage, commission and Monte Carlo drawdown are included. Look-ahead tests repeat every decision of 9 strategies with the future removed.",
+          ar: "التنفيذ على Bid/Ask بشموع الدقيقة، ويُفترض ضرب وقف الخسارة أولاً عند لمس المستويين، والسبريد يتبع نموذجاً حسب ساعة الأسبوع، مع احتساب الانزلاق والعمولة والسحب بـ Monte Carlo. وتعيد اختبارات التسرّب كل قرار في 9 استراتيجيات بعد حذف المستقبل.",
         },
       },
       {
         title: { en: "Gates before real money", ar: "بوابات قبل المال الحقيقي" },
         body: {
-          en: "Every model passes readiness stages and stays demo-only until out-of-sample results remain positive after costs. Model files are SHA-256-pinned and refused if their feature list differs from the live code.",
-          ar: "يمرّ كل نموذج بمراحل جاهزية ويبقى على الحساب التجريبي حتى تبقى نتائجه خارج العينة إيجابية بعد التكاليف. ملفات النماذج مثبّتة ببصمة SHA-256 وتُرفض إذا اختلفت قائمة ميزاتها عن الشيفرة الحية.",
-        },
-      },
-    ],
-  },
-  "aspu-insight": {
-    problem: {
-      en: "A university research office needs to receive papers, check them for plagiarism and IEEE compliance, and route them through committees and reviewers — for papers written in Arabic and English.",
-      ar: "يحتاج مكتب البحث العلمي في الجامعة إلى استقبال الأبحاث وفحصها من الانتحال والتوافق مع معيار IEEE، ثم تمريرها عبر اللجان والمحكّمين — لأبحاث مكتوبة بالعربية والإنجليزية.",
-    },
-    flow: [
-      { label: { en: "Submission", ar: "التقديم" }, detail: { en: "PDF/DOCX upload through a JWT-secured DRF API", ar: "رفع PDF/DOCX عبر واجهة DRF مؤمّنة بـ JWT" } },
-      { label: { en: "Async jobs", ar: "مهام غير متزامنة" }, detail: { en: "Celery + Redis run every heavy analysis", ar: "Celery وRedis ينفّذان كل تحليل ثقيل" } },
-      { label: { en: "AI services", ar: "خدمات الذكاء الاصطناعي" }, detail: { en: "Fine-tuned MiniLM plagiarism, IEEE + Crossref checker, claim-evidence graph", ar: "كشف انتحال بـ MiniLM مدرّب، مدقّق IEEE مع Crossref، مخطط الادعاءات والأدلة" } },
-      { label: { en: "Review workflow", ar: "مسار التحكيم" }, detail: { en: "Committees, editor and assistant reviewers, recommendations", ar: "لجان ومحرّر ومحكّمون مساعدون مع توصيات" } },
-      { label: { en: "Live updates", ar: "تحديثات فورية" }, detail: { en: "Django Channels notifications when results land", ar: "إشعارات Django Channels عند جاهزية النتائج" } },
-    ],
-    decisions: [
-      {
-        title: { en: "Fine-tune a small model", ar: "تدريب نموذج صغير" },
-        body: {
-          en: "A multilingual MiniLM sentence-transformer, fine-tuned across 10 tracked experiments, handles Arabic/English paraphrase and is small enough to run on CPU next to the API.",
-          ar: "نموذج MiniLM متعدد اللغات مدرّب عبر 10 تجارب موثّقة، يتعامل مع إعادة الصياغة بالعربية والإنجليزية، وصغير بما يكفي ليعمل على المعالج بجانب الواجهة البرمجية.",
-        },
-      },
-      {
-        title: { en: "Heavy work never blocks a request", ar: "العمل الثقيل لا يعطّل أي طلب" },
-        body: {
-          en: "Uploads return immediately; plagiarism, citation and embedding jobs run on Celery workers, and reviewers are notified over WebSockets when the analysis is ready.",
-          ar: "يعود الرفع فوراً؛ وتعمل مهام الانتحال والاستشهادات والتضمينات على عمّال Celery، ويُبلَّغ المحكّمون عبر WebSockets عند جاهزية التحليل.",
-        },
-      },
-      {
-        title: { en: "Quality you can measure", ar: "جودة قابلة للقياس" },
-        body: {
-          en: "852 tests at 89% coverage, Locust load tests, OpenAPI docs, django-axes against brute force, and a 7-service Docker Compose deployment through GitHub Actions.",
-          ar: "852 اختباراً بتغطية 89%، واختبارات حمل بـ Locust، وتوثيق OpenAPI، وحماية django-axes من التخمين، ونشر 7 خدمات عبر Docker Compose بواسطة GitHub Actions.",
+          en: "Every model passes readiness stages and stays demo-only until out-of-sample results remain positive after costs. Model files are SHA-256-pinned and refused if their feature list differs from the live code. New strategy ideas are written down before they are measured.",
+          ar: "يمرّ كل نموذج بمراحل جاهزية ويبقى على الحساب التجريبي حتى تبقى نتائجه خارج العينة إيجابية بعد التكاليف. ملفات النماذج مثبّتة ببصمة SHA-256 وتُرفض إذا اختلفت قائمة ميزاتها عن الشيفرة الحية. وتُكتب أفكار الاستراتيجيات الجديدة قبل قياسها.",
         },
       },
     ],
@@ -146,73 +220,38 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
-  "multi-chain-wallet": {
+  "al-mawwar": {
     problem: {
-      en: "A self-custody wallet that works across EVM chains and TRON from one app, with security that doesn't depend on the user remembering to lock it.",
-      ar: "محفظة ذاتية الحفظ تعمل على شبكات EVM وTRON من تطبيق واحد، بأمان لا يعتمد على تذكّر المستخدم قفلها.",
+      en: "AL MAWWAR is the card game Syrian families play, and its rules lived only at the table. I wanted it online with the real rules, fair for four players who do not sit together, and useful for those who do.",
+      ar: "الموّر لعبة الورق التي تلعبها العائلات السورية، وكانت قواعدها تعيش على الطاولة فقط. أردت نقلها إلى الإنترنت بقواعدها الحقيقية، عادلة لأربعة لاعبين لا يجلسون معاً، ومفيدة لمن يجلسون معاً.",
     },
     flow: [
-      { label: { en: "Expo Router", ar: "Expo Router" }, detail: { en: "13 screens incl. a 4-step send flow and swaps", ar: "13 شاشة منها مسار إرسال من 4 خطوات وتبديل" } },
-      { label: { en: "Chain services", ar: "خدمات الشبكات" }, detail: { en: "ethers.js for EVM chains, a dedicated TRON service", ar: "ethers.js لشبكات EVM وخدمة مخصّصة لـ TRON" } },
-      { label: { en: "Secure storage", ar: "تخزين آمن" }, detail: { en: "Keys in SecureStore behind a biometric lock", ar: "المفاتيح في SecureStore خلف قفل بالبصمة" } },
-      { label: { en: "8 networks", ar: "8 شبكات" }, detail: { en: "Sepolia, Polygon, Base, BNB, Arbitrum, Avalanche, Optimism, TRON", ar: "Sepolia وPolygon وBase وBNB وArbitrum وAvalanche وOptimism وTRON" } },
+      { label: { en: "Web and Android", ar: "الويب وأندرويد" }, detail: { en: "One React code base; Capacitor wraps it for Android", ar: "شيفرة React واحدة؛ ويغلّفها Capacitor لأندرويد" } },
+      { label: { en: "Rules engine", ar: "محرك القواعد" }, detail: { en: "The same TypeScript rules offline, in the bots and on the server", ar: "قواعد TypeScript نفسها دون اتصال وفي اللاعب الآلي وعلى الخادم" } },
+      { label: { en: "Edge Function", ar: "دالة Edge" }, detail: { en: "Validates every move and sends each player only what they may see", ar: "تتحقق من كل حركة وترسل لكل لاعب ما يحق له رؤيته فقط" } },
+      { label: { en: "Postgres + Realtime", ar: "Postgres مع Realtime" }, detail: { en: "13 tables with row-level security; changes reach the table live", ar: "13 جدولاً مع أمان على مستوى الصفوف؛ وتصل التغييرات إلى الطاولة مباشرة" } },
+      { label: { en: "Score ledger", ar: "دفتر الحسابات" }, detail: { en: "Scores for a real table, stored on the device first and synced later", ar: "نقاط الطاولة الحقيقية، تُحفظ على الجهاز أولاً وتُزامَن لاحقاً" } },
     ],
     decisions: [
       {
-        title: { en: "Keys never leave the device", ar: "المفاتيح لا تغادر الجهاز" },
+        title: { en: "Hidden cards stay on the server", ar: "الأوراق المخفية تبقى على الخادم" },
         body: {
-          en: "Secrets live in the OS keystore through SecureStore, and the app locks itself behind biometric authentication.",
-          ar: "تُحفظ الأسرار في مخزن النظام عبر SecureStore، ويُقفل التطبيق نفسه خلف التحقق بالبصمة.",
+          en: "Players send a move, and the server checks it against the rules. A test plays with four accounts, reads everything each browser receives and fails if one hidden card is in it.",
+          ar: "يرسل اللاعب حركة ويتحقق الخادم منها وفق القواعد. ويلعب أحد الاختبارات بأربعة حسابات، ويقرأ كل ما يصل إلى كل متصفح، ويفشل إذا وجد فيه ورقة مخفية واحدة.",
         },
       },
       {
-        title: { en: "Many chains, one code path", ar: "شبكات كثيرة بمسار واحد" },
+        title: { en: "Always someone to play with", ar: "دائماً يوجد من تلعب معه" },
         body: {
-          en: "Seven EVM networks share the same ethers.js code; TRON, which works differently, gets its own service.",
-          ar: "تتشارك سبع شبكات EVM شيفرة ethers.js نفسها، بينما تحصل TRON — المختلفة في طريقة عملها — على خدمة خاصة.",
+          en: "Bots at four levels, a solo mode that works without a connection, quick match, and private tables with a six-character code. If nobody joins a quick match within 15 seconds, bots can take the empty seats.",
+          ar: "لاعبون آليون بأربعة مستويات، ولعب فردي يعمل دون اتصال، ومباراة سريعة، وطاولات خاصة برمز من ستة أحرف. وإذا لم ينضم أحد إلى المباراة السريعة خلال 15 ثانية، تستطيع البوتات ملء المقاعد.",
         },
       },
       {
-        title: { en: "Security as a log, not a promise", ar: "الأمان سجلّ موثّق لا وعد" },
+        title: { en: "The notebook moved in", ar: "الدفتر انتقل إلى الداخل" },
         body: {
-          en: "Each hardening step is recorded in SECURITY.md and CHANGES.md, so reviewers can see what was fixed and why.",
-          ar: "كل خطوة تحصين موثّقة في SECURITY.md وCHANGES.md، ليرى المراجع ما الذي أُصلح ولماذا.",
-        },
-      },
-    ],
-  },
-  "sheda-online": {
-    problem: {
-      en: "Bring Sheda, a traditional 2v2 card game from Syria, online with its real rules — playable with friends in real time or against bots.",
-      ar: "نقل لعبة الشدّة، لعبة الورق الشعبية السورية 2 ضد 2، إلى الإنترنت بقواعدها الحقيقية — للعب الفوري مع الأصدقاء أو ضد لاعبين آليين.",
-    },
-    flow: [
-      { label: { en: "React client", ar: "واجهة React" }, detail: { en: "Rooms, friends, table and hand UI", ar: "غرف وأصدقاء وطاولة اللعب واليد" } },
-      { label: { en: "Supabase Auth", ar: "مصادقة Supabase" }, detail: { en: "Google sign-in, profiles", ar: "تسجيل دخول Google وملفات شخصية" } },
-      { label: { en: "Edge Function", ar: "Edge Function" }, detail: { en: "Deno game_action validates every move", ar: "دالة Deno تتحقق من كل حركة" } },
-      { label: { en: "Postgres + RLS", ar: "Postgres مع RLS" }, detail: { en: "Rooms, profiles, friendships protected per row", ar: "غرف وملفات وصداقات محمية على مستوى الصف" } },
-      { label: { en: "Realtime", ar: "التحديث الفوري" }, detail: { en: "postgres_changes pushes state to all four players", ar: "postgres_changes يدفع الحالة للاعبين الأربعة" } },
-    ],
-    decisions: [
-      {
-        title: { en: "The server decides every move", ar: "الخادم يقرّر كل حركة" },
-        body: {
-          en: "Clients send intents; an edge function checks them against the rules before the state changes, so no player can cheat from the browser.",
-          ar: "يرسل اللاعب نيّته فقط، وتتحقق دالة الخادم منها وفق القواعد قبل تغيير الحالة، فلا يمكن لأي لاعب الغش من المتصفح.",
-        },
-      },
-      {
-        title: { en: "Rules engine first", ar: "محرك القواعد أولاً" },
-        body: {
-          en: "An 804-line rules engine with AI bots was built and played offline before the game went online.",
-          ar: "بُني محرك قواعد من 804 أسطر مع لاعبين آليين وجُرّب بلا اتصال قبل نقل اللعبة إلى الإنترنت.",
-        },
-      },
-      {
-        title: { en: "Realtime straight from the database", ar: "تحديث فوري من قاعدة البيانات مباشرة" },
-        body: {
-          en: "State lives in Postgres and reaches every player through Supabase Realtime, with row-level security deciding who sees what.",
-          ar: "تعيش الحالة في Postgres وتصل لكل لاعب عبر Supabase Realtime، بينما يحدّد أمان مستوى الصفوف من يرى ماذا.",
+          en: "My older score keeper was a separate app. It is now part of the game: scores by player or team, standings and history, for friends who still deal real cards.",
+          ar: "كان تطبيق تسجيل النقاط القديم منفصلاً، وصار الآن جزءاً من اللعبة: نقاط لكل لاعب أو فريق، وترتيب وسجل، للأصدقاء الذين ما زالوا يوزّعون ورقاً حقيقياً.",
         },
       },
     ],

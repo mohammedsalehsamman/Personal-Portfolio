@@ -4,7 +4,6 @@ import { isLocale } from "@/content/types";
 import { SceneMount } from "@/components/three/SceneMount";
 import { Cursor } from "@/components/site/Cursor";
 import { Curtain } from "@/components/site/Curtain";
-import { Loader } from "@/components/site/Loader";
 import { Nav } from "@/components/site/Nav";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 
@@ -24,7 +23,6 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
       <main id="main">{children}</main>
       <Curtain />
       <Cursor />
-      <Loader label={ui.loader[lang]} />
     </>
   );
 }

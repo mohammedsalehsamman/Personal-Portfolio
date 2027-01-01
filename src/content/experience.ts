@@ -12,7 +12,7 @@ export const experience: Experience[] = [
       {
         cv: ["ai", "backend"],
         text: {
-          en: "Architected a pnpm monorepo for a paying client: a NestJS 12 + Prisma/PostgreSQL API (125 operations, 36 tables), a Flutter customer app (31 screens) and a Next.js 16 staff dashboard (31 pages), all bilingual Arabic/English with RTL.",
+          en: "Architected a pnpm monorepo for a paying client: a NestJS 12 + Prisma/PostgreSQL API (125 operations, 36 tables), a Flutter customer app (31 screens) and a Next.js 16 staff dashboard (31 pages), all in Arabic and English.",
           ar: "صمّمت مستودعاً موحّداً (pnpm monorepo) لعميل حقيقي يضم واجهة برمجية NestJS 12 مع Prisma وPostgreSQL (125 عملية، 36 جدولاً)، وتطبيق Flutter للزبائن (31 شاشة)، ولوحة تحكم Next.js 16 للموظفين (31 صفحة)، وجميعها ثنائية اللغة مع دعم RTL.",
         },
       },
@@ -47,8 +47,8 @@ export const experience: Experience[] = [
       {
         cv: ["ai", "backend"],
         text: {
-          en: "Wrote 800+ automated tests (423 API, 267 Flutter including golden tests, 116 dashboard including Playwright) and load-tested with k6: ~180 req/s per process, p95 of 23 ms for browsing and 113 ms for checkout.",
-          ar: "كتبت أكثر من 800 اختبار آلي (423 للواجهة البرمجية، 267 لتطبيق Flutter مع Golden Tests، 116 للوحة التحكم مع Playwright)، واختبرت الحمل بـ k6: نحو 180 طلباً/ثانية لكل عملية، وp95 بحدود 23ms للتصفح و113ms لإتمام الطلب.",
+          en: "Wrote 800+ automated tests (423 API, 267 Flutter including golden tests, 116 dashboard including Playwright) and load-tested with k6: with 100 concurrent shoppers, p95 is 23 ms for browsing and 113 ms for placing an order (API in Docker on one laptop).",
+          ar: "كتبت أكثر من 800 اختبار آلي (423 للواجهة البرمجية، 267 لتطبيق Flutter مع Golden Tests، 116 للوحة التحكم مع Playwright)، واختبرت الحمل بـ k6: مع 100 زبون متزامن يبلغ p95 نحو 23ms للتصفح و113ms لإرسال الطلب (الواجهة البرمجية في Docker على حاسوب محمول واحد).",
         },
       },
       {
@@ -109,7 +109,7 @@ export const experience: Experience[] = [
       {
         cv: ["backend"],
         text: {
-          en: "Built destination, offer and package pages with a WhatsApp lead form that routes inquiries straight to the sales team.",
+          en: "Built destination, offer and package pages with a WhatsApp lead form that sends inquiries to the sales team.",
           ar: "بنيت صفحات الوجهات والعروض والباقات مع نموذج تواصل عبر واتساب يوصل الاستفسارات مباشرة إلى فريق المبيعات.",
         },
       },

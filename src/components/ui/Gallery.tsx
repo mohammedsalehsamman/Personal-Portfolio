@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ui } from "@/content/ui";
 import type { Locale, ProjectImage } from "@/content/types";
+import { imageSrc } from "@/lib/site";
 import { FramedImage } from "@/components/ui/Frames";
 
 /** The "Screens" grid of a work page. Each shot opens full size in a native <dialog>
@@ -70,7 +71,7 @@ export function Gallery({ images, lang, url }: { images: ProjectImage[]; lang: L
         {current && (
           <figure className="flex max-h-[100dvh] w-[100vw] flex-col items-center justify-center gap-4 p-4 sm:p-10" onClick={(e) => e.target === e.currentTarget && close()}>
             {/* eslint-disable-next-line @next/next/no-img-element -- full-size view of an already optimised webp */}
-            <img src={current.src} alt={current.alt[lang]} className="max-h-[80dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl" />
+            <img src={imageSrc(current, lang)} alt={current.alt[lang]} className="max-h-[80dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl" />
             <figcaption className="flex w-full max-w-3xl items-center justify-between gap-4 text-sm">
               <span className="text-fg/80">{current.alt[lang]}</span>
               <span className="flex shrink-0 items-center gap-2">

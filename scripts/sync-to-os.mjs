@@ -1,5 +1,5 @@
 // portfolio-v2 is the source of truth for content and project screenshots.
-// This copies src/content/*.ts and public/work/** into ../computer-portfolio (Samman OS),
+// This copies src/content/*.ts, public/work/** and the CV files into ../computer-portfolio (Samman OS),
 // removing files there that no longer exist here. Run after editing content or images.
 // Usage: node scripts/sync-to-os.mjs [--dry]
 import { cp, mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
@@ -57,5 +57,6 @@ async function mirror(rel, filter = () => true) {
 if (!(await stat(DEST).catch(() => null))) throw new Error(`${DEST} not found`);
 await mirror("src/content", (f) => f.endsWith(".ts"));
 await mirror("public/work");
+await mirror("public/cv");
 console.log(changes.length ? changes.join("\n") : "already in sync");
 if (dry) console.log("(dry run, nothing written)");

@@ -22,9 +22,11 @@ export type Bullet = {
   cv: CvVariant[];
 };
 
-export type Metric = { value: string; label: L };
+/** `note` says how the number was measured. It is shown under the metrics of a work page. */
+export type Metric = { value: string; label: L; note?: L };
 
-export type Link = { label: L; href: string };
+/** `hrefAr` is for pages that exist once per language. */
+export type Link = { label: L; href: string; hrefAr?: string };
 
 export type Experience = {
   id: string;
@@ -38,7 +40,17 @@ export type Experience = {
   cvOrder: Partial<Record<CvVariant, number>>;
 };
 
-export type ProjectImage = { src: string; alt: L; frame: "phone" | "browser" | "plain" };
+/** `srcAr` is the same screen in Arabic, for apps that exist in both languages. */
+/** `inset`: shown as a small card over the first picture in the home page chapter. */
+export type ProjectImage = { src: string; srcAr?: string; alt: L; frame: "phone" | "browser" | "plain"; inset?: boolean };
+
+/** A short silent loop. It plays only while it is on screen, and never with reduced motion. */
+/** `ratio` is the width and height of the film, as CSS writes it: "1200/788". */
+export type ProjectVideo = { src: string; poster: string; ratio: string; alt: L };
+
+/** Groups of the work index. The first entry of `Project.categories` is the main one. */
+export const categories = ["platforms", "tools", "3d", "clients", "apps"] as const;
+export type Category = (typeof categories)[number];
 
 export type CaseStudy = {
   problem: L;
@@ -51,8 +63,13 @@ export type Project = {
   slug: string;
   /** Graduation project gets its own CV section. */
   kind?: "graduation";
+  /** One of the large chapters on the home page. */
+  flagship?: boolean;
+  categories: Category[];
   name: L;
   tagline: L;
+  /** A shorter line for the CV, where the tagline would wrap. */
+  cvTagline?: L;
   period: string;
   role?: L;
   stack: string[];
@@ -63,16 +80,21 @@ export type Project = {
   cvOrder: Partial<Record<CvVariant, number>>;
   /** One-line entry under "Additional projects" in these versions. */
   cvOneLine?: { text: L; cv: CvVariant[] };
-  /** Featured on the portfolio home, in this order. */
-  featured?: number;
   /** Client work shown in the "client sites" chapter. */
   client?: boolean;
   live?: string;
+  /** The code is not public, so the page says so instead of linking to a 404. */
+  privateSource?: boolean;
+  /** What a visitor should know before opening it: a concept, an invented company, a limited demo. */
+  notice?: L;
   images?: ProjectImage[];
+  video?: ProjectVideo;
 };
 
 export type SkillGroup = {
   title: L;
   items: string[];
+  /** Slugs of the projects that prove this group best, strongest first. */
+  proof: string[];
   cvOrder: Partial<Record<CvVariant, number>>;
 };

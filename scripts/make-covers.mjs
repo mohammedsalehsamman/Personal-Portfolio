@@ -6,6 +6,7 @@
 //   mostaql.png                         1600x1200  the same in Arabic
 //   fiverr.png                          1280x769   Fiverr gig image
 // Usage: node scripts/make-covers.mjs [slug ...]
+//        node scripts/make-covers.mjs --og [slug ...]   share images of the site: public/og/<slug>.<lang>.jpg (and home)
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -19,21 +20,33 @@ const { profile } = await import("../src/content/profile.ts");
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? profile.links.portfolio).replace(/\/$/, "");
 const SITE_HOST = new URL(SITE).host;
 
-const only = new Set(process.argv.slice(2));
+const args = process.argv.slice(2);
+const OG = args.includes("--og");
+const only = new Set(args.filter((a) => !a.startsWith("--")));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/** Same rule as src/components/ui/Bidi.tsx: a Latin name inside Arabic keeps its own order. */
+const LATIN_RUN = /(\.?[A-Za-z0-9](?:(?:(?!: \d)[^\u0600-\u06FF\n«»()؛])*[A-Za-z0-9%+#])?)/g;
+const txt = (s, lang) =>
+  lang !== "ar"
+    ? esc(s)
+    : s
+        .split(LATIN_RUN)
+        .map((part, i) => (i % 2 && /[A-Za-z]/.test(part) ? `<bdi dir="ltr">${esc(part)}</bdi>` : esc(part)))
+        .join("");
 
 const isClient = (p) => p.client || /client|freelance/i.test(p.role?.en ?? "");
 const kindLabel = (p, lang) =>
   isClient(p) ? (lang === "ar" ? "عمل لعميل" : "Client work") : p.kind === "graduation" ? (lang === "ar" ? "مشروع تخرّج" : "Graduation project") : lang === "ar" ? "مشروع" : "Project";
 
 /** Kit screenshots that the site uses, in the site's order, with their frame and caption. */
-async function shotsFor(p) {
-  const dir = path.join(KIT, p.slug, "screens");
-  const files = await readdir(dir).catch(() => []);
+async function shotsFor(p, lang) {
   const shots = await Promise.all(
     (p.images ?? []).map(async (img) => {
-      const base = path.basename(img.src).replace(/\.\w+$/, "");
-      const file = files.find((f) => f.replace(/\.\w+$/, "") === base);
+      // "/work/<folder>/<name>.webp" comes from "<kit>/<folder>/screens/<name>.*"
+      const src = (lang === "ar" && img.srcAr) || img.src;
+      const [folder, name] = src.replace(/\.\w+$/, "").split("/").slice(-2);
+      const dir = path.join(KIT, folder, "screens");
+      const file = (await readdir(dir).catch(() => [])).find((f) => f.replace(/\.\w+$/, "") === name);
       if (!file) return null;
       const { width, height } = await sharp(path.join(dir, file)).metadata();
       // portrait "plain" shots (chat screenshots) get their own dark frame at their real aspect ratio
@@ -69,7 +82,6 @@ body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif
 .bar span{margin-left:12px;font:13px ui-monospace,monospace;color:var(--muted);background:rgb(255 255 255 / .05);padding:3px 12px;border-radius:99px}
 .browser .shot{aspect-ratio:16/10;background-size:cover;background-position:top center}
 .phone{border-radius:44px;border:9px solid #1a1e28;background:#000 center top/cover;aspect-ratio:9/19.5;box-shadow:0 40px 90px -20px #000;position:relative}
-.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:99px;background:#000}
 .plain{border-radius:24px;border:1px solid rgb(255 255 255 / .12);background:#fff center/contain no-repeat}
 .tall{border-radius:22px;border:1px solid rgb(255 255 255 / .12);background:#0b0e15 top center/cover no-repeat;box-shadow:0 40px 90px -30px #000}
 .foot{display:flex;justify-content:space-between;align-items:center;font:500 20px/1 Inter,sans-serif;color:var(--muted)}
@@ -121,8 +133,8 @@ function square(p, shots, lang, host) {
     `<section class="slide">
       <div style="padding:80px 80px 0">
         <p class="eyebrow"><span>${esc(kindLabel(p, lang))}</span><i></i><span dir="ltr">${esc(p.period)}</span></p>
-        <h1 class="display" style="font-size:${p.name[lang].length > 22 ? 70 : 92}px;margin-top:28px">${esc(p.name[lang])}</h1>
-        <p class="tag" style="font-size:32px;line-height:1.35;margin-top:22px;max-width:960px">${esc(p.tagline[lang])}</p>
+        <h1 class="display" style="font-size:${p.name[lang].length > 22 ? 70 : 92}px;margin-top:28px">${txt(p.name[lang], lang)}</h1>
+        <p class="tag" style="font-size:32px;line-height:1.35;margin-top:22px;max-width:960px">${txt(p.tagline[lang], lang)}</p>
         <div class="chips" style="margin-top:28px">${p.stack.slice(0, 5).map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
       </div>
       <div style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:40px 80px 60px">${hero(shots, host, p.name[lang].length > 22 || p.tagline[lang].length > 70 ? 840 : 1000)}</div>
@@ -143,8 +155,8 @@ function wide(p, shots, lang, host, w, h) {
     `<section class="slide" style="flex-direction:row;align-items:center;gap:${gap}px;padding:0 ${pad}px">
       <div style="width:${textW}px;flex-shrink:0;position:relative;z-index:1">
         <p class="eyebrow" style="font-size:${Math.round(h / 50)}px"><span>${esc(kindLabel(p, lang))}</span></p>
-        <h1 class="display" style="font-size:${Math.round(h / (p.name[lang].length > 22 ? 14 : 11))}px;margin-top:${Math.round(h / 40)}px">${esc(p.name[lang])}</h1>
-        <p class="tag" style="font-size:${Math.round(h / 34)}px;line-height:1.35;margin-top:${Math.round(h / 50)}px">${esc(p.tagline[lang])}</p>
+        <h1 class="display" style="font-size:${Math.round(h / (p.name[lang].length > 22 ? 14 : 11))}px;margin-top:${Math.round(h / 40)}px">${txt(p.name[lang], lang)}</h1>
+        <p class="tag" style="font-size:${Math.round(h / 34)}px;line-height:1.35;margin-top:${Math.round(h / 50)}px">${txt(p.tagline[lang], lang)}</p>
         <div class="chips" style="margin-top:${Math.round(h / 34)}px">${p.stack.slice(0, 4).map((s) => `<span class="chip" style="font-size:${Math.round(h / 52)}px">${esc(s)}</span>`).join("")}</div>
         <p class="foot" style="margin-top:${Math.round(h / 20)}px;font-size:${Math.round(h / 55)}px;justify-content:flex-start;gap:18px"><b>${esc(profile.name[lang])}</b><span dir="ltr">${SITE_HOST}</span></p>
       </div>
@@ -159,13 +171,13 @@ function carousel(p, shots, lang, host) {
   const slides = [
     `<section class="slide"><div style="padding:90px 80px 0">
       <p class="eyebrow"><span>${esc(kindLabel(p, lang))}</span><i></i><span dir="ltr">${esc(p.period)}</span></p>
-      <h1 class="display" style="font-size:${p.name[lang].length > 22 ? 76 : 100}px;margin-top:30px">${esc(p.name[lang])}</h1>
-      <p class="tag" style="font-size:36px;line-height:1.35;margin-top:26px">${esc(p.tagline[lang])}</p></div>
+      <h1 class="display" style="font-size:${p.name[lang].length > 22 ? 76 : 100}px;margin-top:30px">${txt(p.name[lang], lang)}</h1>
+      <p class="tag" style="font-size:36px;line-height:1.35;margin-top:26px">${txt(p.tagline[lang], lang)}</p></div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 70px">${hero(shots, host, 920)}</div>
       <div class="foot" style="padding:0 80px 70px"><b>${esc(profile.name[lang])}</b><span>${L("Swipe →", "← اسحب")}</span></div></section>`,
     ...shots.slice(0, 6).map(
-      (s, i) => `<section class="slide"><div style="padding:80px 80px 0"><p class="eyebrow"><span dir="ltr">${String(i + 1).padStart(2, "0")}</span><i></i><span>${esc(p.name[lang])}</span></p>
-      <p class="display" style="font-size:52px;margin-top:26px;line-height:1.15">${esc(s.alt[lang])}</p></div>
+      (s, i) => `<section class="slide"><div style="padding:80px 80px 0"><p class="eyebrow"><span dir="ltr">${String(i + 1).padStart(2, "0")}</span><i></i><span>${txt(p.name[lang], lang)}</span></p>
+      <p class="display" style="font-size:52px;margin-top:26px;line-height:1.15">${txt(s.alt[lang], lang)}</p></div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:30px 60px 60px">${s.frame === "phone" ? phoneFrame(s, "height:900px") : s.tall ? tallFrame(s, "height:860px") : s.frame === "plain" ? plainFrame(s, "width:960px;height:860px") : browserFrame(s, host, "width:960px")}</div>
       ${footer(lang, 80)}</section>`,
     ),
@@ -180,41 +192,105 @@ function carousel(p, shots, lang, host) {
   return page(lang, 1080, 1350, slides.join(""));
 }
 
+/** Share image (1200x630): what it is on one side, the real screen running off the other. */
+function og({ eyebrow, title, line, stack }, shots, lang, host) {
+  const first = shots[0];
+  const phones = shots.filter((s) => s.frame === "phone").slice(0, 3);
+  const talls = shots.filter((s) => s.tall).slice(0, 3);
+  const side = lang === "ar" ? "left" : "right";
+  const art = !first
+    ? ""
+    : stack
+      ? shots.map((s, i) => `<div style="position:absolute;${side}:${[-40, -150, -60][i]}px;top:${[-96, 158, 412][i]}px">${anyFrame({ ...s, frame: "plain" }, host, 620)}</div>`).join("")
+    : first.tall
+      ? `<div style="position:absolute;${side}:44px;top:70px;display:flex;gap:18px">${talls.map((s, i) => tallFrame(s, `width:190px;margin-top:${i === 1 ? 0 : 34}px`)).join("")}</div>`
+      : first.frame === "phone"
+        ? `<div style="position:absolute;${side}:44px;top:64px;display:flex;gap:18px">${phones.map((s, i) => phoneFrame(s, `width:196px;border-width:6px;border-radius:32px;margin-top:${i === 1 ? 0 : 40}px`)).join("")}</div>`
+        : `<div style="position:absolute;${side}:-150px;top:92px">${anyFrame(first, host, 800)}</div>`;
+  const size = title.length > 24 ? 50 : title.length > 15 ? 60 : 72;
+  return page(
+    lang,
+    1200,
+    630,
+    `<section class="slide"><div style="position:relative;z-index:1;width:${first ? 480 : 1000}px;height:100%;padding:64px 0 56px;margin-inline-start:64px;display:flex;flex-direction:column">
+      <p class="eyebrow" style="font-size:17px">${txt(eyebrow, lang)}</p>
+      <h1 class="display" style="font-size:${size}px;margin-top:22px">${txt(title, lang)}</h1>
+      <p class="tag" style="font-size:25px;line-height:1.42;margin-top:22px">${txt(line, lang)}</p>
+      <p style="margin-top:auto;font-size:21px;line-height:1.5"><b>${esc(profile.name[lang])}</b><br><span dir="ltr" style="color:var(--accent)">${SITE_HOST}</span></p>
+    </div>${art}</section>`,
+  );
+}
+
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? "msedge" });
-const tmp = path.join(KIT, ".tmp-covers");
+// one context for all pages, so the fonts are fetched once
+const context = await browser.newContext();
+const tmp = path.join(KIT, OG ? ".tmp-og" : ".tmp-covers");
 await mkdir(tmp, { recursive: true });
 const report = [];
-try {
-  for (const p of projects) {
-    if (only.size && !only.has(p.slug)) continue;
-    const shots = await shotsFor(p);
-    if (!shots.length) {
-      report.push(`skip ${p.slug}: no screenshots in the kit yet`);
-      continue;
-    }
-    const host = p.live ? new URL(p.live).host : p.slug;
-    const out = path.join(KIT, p.slug, "covers");
-    await mkdir(out, { recursive: true });
-    const jobs = [
-      ["linkedin-en.png", square(p, shots, "en", host), 1200, 1200],
-      ["linkedin-ar.png", square(p, shots, "ar", host), 1200, 1200],
-      ["upwork.png", wide(p, shots, "en", host, 1600, 1200), 1600, 1200],
-      ["mostaql.png", wide(p, shots, "ar", host, 1600, 1200), 1600, 1200],
-      ["fiverr.png", wide(p, shots, "en", host, 1280, 769), 1280, 769],
-      ["carousel-en.pdf", carousel(p, shots, "en", host), 1080, 1350],
-      ["carousel-ar.pdf", carousel(p, shots, "ar", host), 1080, 1350],
-    ];
-    for (const [name, html, w, h] of jobs) {
-      const file = path.join(tmp, `${p.slug}-${name}.html`);
-      await writeFile(file, html);
-      const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: name.endsWith(".pdf") ? 1 : 1 });
-      await pg.goto(pathToFileURL(file).href, { waitUntil: "networkidle" });
+
+/** Renders jobs a few at a time: { html, to, w, h }. */
+async function render(jobs) {
+  const queue = jobs.map((job, i) => ({ ...job, file: path.join(tmp, `${i}-${path.basename(job.to)}.html`) }));
+  const worker = async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      await writeFile(job.file, job.html);
+      const pg = await context.newPage();
+      await pg.setViewportSize({ width: job.w, height: job.h });
+      await pg.goto(pathToFileURL(job.file).href, { waitUntil: "networkidle" });
       await pg.evaluate(() => document.fonts.ready);
-      if (name.endsWith(".pdf")) await pg.pdf({ path: path.join(out, name), width: `${w}px`, height: `${h}px`, printBackground: true });
-      else await pg.screenshot({ path: path.join(out, name) });
+      if (job.to.endsWith(".pdf")) await pg.pdf({ path: job.to, width: `${job.w}px`, height: `${job.h}px`, printBackground: true });
+      else await pg.screenshot({ path: job.to, ...(job.to.endsWith(".jpg") ? { type: "jpeg", quality: 84 } : {}) });
       await pg.close();
     }
-    report.push(`ok   ${p.slug}: ${jobs.length} files`);
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+}
+
+try {
+  const jobs = [];
+  if (OG) {
+    const out = path.join(here, "..", "public", "og");
+    await mkdir(out, { recursive: true });
+    for (const lang of ["en", "ar"]) {
+      if (!only.size || only.has("home")) {
+        const pick = ["mss-suite", "gt3rs", "al-mawwar"].map((slug) => projects.find((p) => p.slug === slug));
+        const shots = (await Promise.all(pick.map((p) => shotsFor(p, lang)))).map((s) => s[0]).filter(Boolean);
+        const html = og({ eyebrow: lang === "ar" ? "معرض الأعمال" : "Portfolio", title: profile.name[lang], line: profile.role[lang], stack: true }, shots, lang, SITE_HOST);
+        jobs.push({ html, to: path.join(out, `home.${lang}.jpg`), w: 1200, h: 630 });
+      }
+      for (const p of projects) {
+        if (only.size && !only.has(p.slug)) continue;
+        const shots = await shotsFor(p, lang);
+        const host = p.live ? new URL(p.live).host : p.slug;
+        const html = og({ eyebrow: `${kindLabel(p, lang)} · ${p.period}`, title: p.name[lang], line: p.tagline[lang] }, shots, lang, host);
+        jobs.push({ html, to: path.join(out, `${p.slug}.${lang}.jpg`), w: 1200, h: 630 });
+        if (!shots.length) report.push(`${p.slug}.${lang}: text only, no screenshots in the kit yet`);
+      }
+    }
+    await render(jobs);
+    report.push(`share images: ${jobs.length} files`);
+  } else {
+    for (const p of projects) {
+      if (only.size && !only.has(p.slug)) continue;
+      const [en, ar] = await Promise.all([shotsFor(p, "en"), shotsFor(p, "ar")]);
+      if (!en.length) {
+        report.push(`skip ${p.slug}: no screenshots in the kit yet`);
+        continue;
+      }
+      const host = p.live ? new URL(p.live).host : p.slug;
+      const out = path.join(KIT, p.slug, "covers");
+      await mkdir(out, { recursive: true });
+      const add = (name, html, w, h) => jobs.push({ html, to: path.join(out, name), w, h });
+      add("linkedin-en.png", square(p, en, "en", host), 1200, 1200);
+      add("linkedin-ar.png", square(p, ar, "ar", host), 1200, 1200);
+      add("upwork.png", wide(p, en, "en", host, 1600, 1200), 1600, 1200);
+      add("mostaql.png", wide(p, ar, "ar", host, 1600, 1200), 1600, 1200);
+      add("fiverr.png", wide(p, en, "en", host, 1280, 769), 1280, 769);
+      add("carousel-en.pdf", carousel(p, en, "en", host), 1080, 1350);
+      add("carousel-ar.pdf", carousel(p, ar, "ar", host), 1080, 1350);
+      report.push(`ok   ${p.slug}: 7 files`);
+    }
+    await render(jobs);
   }
 } finally {
   await browser.close();

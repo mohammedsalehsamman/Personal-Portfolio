@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // the year in the footer: fixed at build time, so the pages stay static
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +12,14 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      // the card game and its score keeper are one product now
+      { source: "/:lang(en|ar)/work/:slug(sheda-online|mor-scores)", destination: "/:lang/work/al-mawwar", permanent: true },
+      // taken out until they are developed further, so not permanent
+      { source: "/:lang(en|ar)/work/:slug(nextrade|multi-chain-wallet)", destination: "/:lang/work", permanent: false },
+    ];
   },
 };
 

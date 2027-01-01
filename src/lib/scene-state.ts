@@ -2,7 +2,7 @@
  * Mutable state shared by the DOM and the WebGL scene without React re-renders.
  * The DOM writes (scroll chapter, pointer); the render loop reads every frame.
  */
-export const SHAPES = ["neural", "bloom", "candles", "graph", "globe", "chain", "knot", "monogram"] as const;
+export const SHAPES = ["neural", "bloom", "globe", "chain", "graph", "candles", "knot", "monogram"] as const;
 export type ShapeName = (typeof SHAPES)[number];
 export const shapeIndex = (s: ShapeName) => SHAPES.indexOf(s);
 
@@ -16,7 +16,6 @@ export const sceneState = {
   pointer: { x: 0, y: 0, active: false },
   reducedMotion: false,
   rtl: false,
-  ready: false,
 };
 
 export function detectTier(): Tier {

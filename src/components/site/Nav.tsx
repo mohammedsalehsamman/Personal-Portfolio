@@ -39,7 +39,7 @@ export function Nav({ lang }: { lang: Locale }) {
           MS<span className="text-accent">.</span>
         </TransitionLink>
         <div className="flex items-center gap-5 rounded-full border border-white/10 bg-bg/40 px-5 py-2 backdrop-blur-md sm:gap-7">
-          <TransitionLink href={`/${lang}#work`} className={`${link} hidden sm:block`}>
+          <TransitionLink href={`/${lang}/work`} className={link} aria-current={pathname === `/${lang}/work` ? "page" : undefined}>
             {ui.nav.work[lang]}
           </TransitionLink>
           <TransitionLink href={`/${lang}#about`} className={`${link} hidden sm:block`}>

@@ -1,17 +1,24 @@
 import { caseStudies } from "@/content/case-studies";
+import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { workPageSlugs } from "@/content/work-pages";
-import type { Locale, Project } from "@/content/types";
+import type { L, Link, Locale, Project, ProjectImage } from "@/content/types";
 import { shapeIndex, type ShapeName } from "./scene-state";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mss--portfolio.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? profile.links.portfolio).replace(/\/$/, "");
 
 /** Short label for a project's live link: host without "www.", plus the path when there is one (t.me/bot). */
 export const liveLabel = (p: Pick<Project, "live" | "slug">) => {
   if (!p.live) return p.slug;
   const u = new URL(p.live);
-  return u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, "");
+  return u.host.replace(/^www\./, "") + u.pathname.replace(/^\/en(?=\/)/, "").replace(/\/$/, "");
 };
+
+/** Pages of MSS Hub exist once per language: an Arabic visitor gets the Arabic one. */
+export const localHref = (link: Pick<Link, "href" | "hrefAr">, lang: Locale) =>
+  lang === "ar" ? (link.hrefAr ?? link.href.replace(/^(https:\/\/mss\.[^/]+)\/en(?=\/|$)/, "$1/ar")) : link.href;
+
+export const imageSrc = (img: ProjectImage, lang: Locale) => (lang === "ar" ? (img.srcAr ?? img.src) : img.src);
 
 /** Only the Backend Engineer CV is published. */
 export const cvFiles = [
@@ -19,47 +26,49 @@ export const cvFiles = [
   { variant: "backend", lang: "ar", file: "/cv/Mohammed_Saleh_Samman_CV_Backend_Engineer_AR.pdf" },
 ] as const;
 
-const bySlug = (slug: string) => {
+export const bySlug = (slug: string) => {
   const p = projects.find((x) => x.slug === slug);
   if (!p) throw new Error(`Unknown project ${slug}`);
   return p;
 };
 
-/** The three flagship chapters on the home page, each with its particle shape. */
-export const flagship: { project: Project; shape: ShapeName; offset: number; kind: "client" | "graduation" | "product" }[] = [
-  { project: bySlug("belle-biens"), shape: "bloom", offset: 1, kind: "client" },
-  { project: bySlug("momentum-signal-system"), shape: "candles", offset: -1, kind: "product" },
-  { project: bySlug("aspu-insight"), shape: "graph", offset: 1, kind: "graduation" },
-];
-
+/** The flagship chapters on the home page, in the order of projects.ts. The suite has a section of its own. */
+export const flagship = projects.filter((p) => p.flagship);
+export const SUITE = "mss-suite";
+export const suiteApps = projects.filter((p) => p.categories[0] === "tools" && !p.flagship && p.slug !== "mss-hub");
+export const cinema = projects.filter((p) => p.categories[0] === "3d");
 export const clientSites = projects.filter((p) => p.client);
+export const moreWork = projects.filter((p) => p.categories[0] === "apps");
 
-const flagshipSlugs = new Set(flagship.map((f) => f.project.slug));
-export const moreWork = projects
-  .filter((p) => !p.client && !flagshipSlugs.has(p.slug))
-  .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99));
+/** What the hero shows, strongest mix first: each one is a real screen or film. */
+export const heroReel = ["mss-airlines", "belle-biens", "gt3rs", "mss-suite", "al-mawwar", "spacecraft"].map(bySlug);
 
-/** Shape shown behind each work page, matching its home chapter where there is one. */
-const caseShape: Record<string, ShapeName> = {
+export const chapterKind = (p: Project) => (p.kind === "graduation" ? "graduation" : p.categories.includes("clients") ? "client" : "product");
+
+/** Shape shown behind each project, on the home page and on its own page. */
+const shapes: Record<string, ShapeName> = {
   "belle-biens": "bloom",
-  "momentum-signal-system": "candles",
+  label: "bloom",
+  "mss-airlines": "globe",
+  "mss-suite": "chain",
   "aspu-insight": "graph",
-  "multi-chain-wallet": "chain",
-  "telecom-churn": "knot",
-  "sheda-online": "neural",
+  "momentum-signal-system": "candles",
+  "telecom-churn": "candles",
   spacecraft: "globe",
   "building-3d": "graph",
-  label: "bloom",
-  nextrade: "candles",
 };
+export const shapeFor = (p: Pick<Project, "slug" | "categories">) =>
+  shapeIndex(shapes[p.slug] ?? (p.categories[0] === "tools" ? "chain" : p.categories[0] === "3d" ? "knot" : "neural"));
 
 /** Every project with a /work page: a written case study, or at least screenshots. */
 export { workPageSlugs };
 export const hasCaseStudy = (slug: string) => slug in caseStudies;
 export const hasWorkPage = (slug: string) => workPageSlugs.includes(slug);
-export const caseStudyShape = (slug: string) => shapeIndex(caseShape[slug] ?? "neural");
 
 export const workHref = (lang: Locale, slug: string) => `/${lang}/work/${slug}`;
 
-/** Work pages in home order, used for "next project". */
-export const caseOrder = [...flagship.map((f) => f.project.slug), ...clientSites.map((p) => p.slug), ...moreWork.map((p) => p.slug)].filter(hasWorkPage);
+/** Work pages in order of importance, used for "next project". */
+export const caseOrder = workPageSlugs;
+
+/** A 1200×630 card per page and language, made by scripts/make-covers.mjs --og. */
+export const ogImage = (slug: string, lang: Locale, alt: L) => ({ url: `/og/${slug}.${lang}.jpg`, width: 1200, height: 630, alt: alt[lang] });

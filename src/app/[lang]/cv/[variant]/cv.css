@@ -28,6 +28,8 @@
 html:has(.cv-sheet),
 html:has(.cv-sheet) body {
   background: #e7eaee;
+  /* with a dark scheme Chromium paints the margins of the PDF black */
+  color-scheme: light;
 }
 
 .cv-sheet a {
