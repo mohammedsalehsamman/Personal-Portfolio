@@ -23,7 +23,7 @@ const person = {
   alumniOf: { "@type": "CollegeOrUniversity", name: "Alsham Private University" },
   mainEntityOfPage: abs("/en/about"),
   knowsLanguage: ["ar", "en"],
-  sameAs: [profile.links.github, profile.links.linkedin],
+  sameAs: [profile.links.github],
   knowsAbout: ["Backend Engineering", "Django", "NestJS", "PostgreSQL", ".NET", "Machine Learning", "NLP", "WebGL"],
 };
 

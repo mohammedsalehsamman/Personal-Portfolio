@@ -91,7 +91,6 @@ export function CvDocument({ lang, variant }: { lang: Locale; variant: CvVariant
           </a>
         </p>
         <p className="cv-contact">
-          <a href={profile.links.linkedin}>{short(profile.links.linkedin)}</a>
           <a href={profile.links.github}>{short(profile.links.github)}</a>
           <a href={profile.links.portfolio}>{short(profile.links.portfolio)}</a>
         </p>

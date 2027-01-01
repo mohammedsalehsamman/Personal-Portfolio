@@ -12,7 +12,6 @@ export const profile = {
   links: {
     portfolio: "https://mohammedsamman.com",
     github: "https://github.com/mohammedsalehsamman",
-    linkedin: "https://www.linkedin.com/in/mohammed-samman-221210448",
   },
   headline: {
     ai: {

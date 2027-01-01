@@ -31,7 +31,6 @@ ${sections.join("\n\n")}
 
 - Email: ${profile.email}
 - GitHub: ${profile.links.github}
-- LinkedIn: ${profile.links.linkedin}
 - CV (PDF): ${SITE_URL}/cv/Mohammed_Saleh_Samman_CV_Backend_Engineer.pdf
 `;
   return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8" } });

@@ -119,11 +119,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                 GitHub <Arrow external />
               </a>
             </li>
-            <li>
-              <a href={profile.links.linkedin} target="_blank" rel="noopener me" className="link-muted group">
-                LinkedIn <Arrow external />
-              </a>
-            </li>
           </ul>
         </div>
       </section>

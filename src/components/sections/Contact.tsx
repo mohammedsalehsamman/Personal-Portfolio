@@ -52,11 +52,6 @@ export function Contact({ lang }: { lang: Locale }) {
                 </a>
               </li>
               <li>
-                <a href={profile.links.linkedin} target="_blank" rel="noopener me" className="link-muted group">
-                  LinkedIn <Arrow external />
-                </a>
-              </li>
-              <li>
                 <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="link-muted">
                   <bdi dir="ltr">{profile.phone}</bdi>
                 </a>
