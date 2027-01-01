@@ -11,6 +11,10 @@ const parseCount = (raw: string) => {
   return { prefix, suffix, value: Number(num.replace(/,/g, "")), decimals, commas: num.includes(",") };
 };
 
+/** What each number said before it was set to zero. Next.js keeps a visited page in the document, so when
+ *  the visitor comes back the element still shows the zero and only this map knows the real number. */
+const numbers = new WeakMap<HTMLElement, string>();
+
 /**
  * Declarative scroll animations. Markup opts in with data attributes, so server
  * components stay server components and content is fully visible without JS:
@@ -67,9 +71,15 @@ export function Motion() {
         });
       });
 
+      visible("[data-count]").forEach((el) => {
+        const said = numbers.get(el);
+        if (said !== undefined) el.textContent = said;
+      });
       below("[data-count]").forEach((el) => {
-        const parsed = parseCount(el.textContent?.trim() ?? "");
+        const text = el.textContent?.trim() ?? "";
+        const parsed = parseCount(text);
         if (!parsed) return;
+        numbers.set(el, text);
         const fmt = (v: number) => {
           const n = parsed.commas
             ? v.toLocaleString("en-US", { minimumFractionDigits: parsed.decimals, maximumFractionDigits: parsed.decimals })
@@ -84,6 +94,9 @@ export function Motion() {
           ease: "power2.out",
           onUpdate: () => {
             el.textContent = fmt(state.v);
+          },
+          onComplete: () => {
+            el.textContent = text;
           },
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
         });

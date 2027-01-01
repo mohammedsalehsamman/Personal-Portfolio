@@ -33,11 +33,11 @@ export const profile = {
   summary: {
     ai: {
       en: "AI Engineering graduate who builds the systems around models as carefully as the models themselves. Built the IEEE checker, claim-to-evidence analysis and metadata quality score of ASPU Insight, a research platform adopted by Alsham Private University. Builds leakage-safe ML pipelines with purged walk-forward validation, meta-labeling and causal backtesting, and the Django, Celery and PostgreSQL backends that serve them.",
-      ar: "خريج هندسة ذكاء اصطناعي يبني الأنظمة المحيطة بالنماذج بالعناية التي تُبنى بها النماذج نفسها. بنى مدقّق IEEE وتحليل الادعاءات والأدلة ودرجة جودة البيانات الوصفية في ASPU Insight، المنصة البحثية التي اعتمدتها جامعة الشام الخاصة. ويبني خطوط تعلّم آلي خالية من تسرّب البيانات بتحقق Walk-Forward مع Purging وMeta-Labeling واختبار رجعي سببي، والأنظمة الخلفية التي تخدمها بـ Django وCelery وPostgreSQL.",
+      ar: "خريج هندسة ذكاء اصطناعي، أبني الأنظمة المحيطة بالنماذج بالعناية التي تُبنى بها النماذج نفسها. بنيت مدقّق IEEE وتحليل الادعاءات والأدلة ودرجة جودة البيانات الوصفية في ASPU Insight، المنصة البحثية التي اعتمدتها جامعة الشام الخاصة. وبنيت خطوط تعلّم آلي خالية من تسرّب البيانات بتحقق Walk-Forward مع Purging وMeta-Labeling واختبار رجعي سببي، والأنظمة الخلفية التي تخدمها بـ Django وCelery وPostgreSQL.",
     },
     backend: {
       en: "Backend engineer and AI Engineering graduate. Built Belle Biens, a commerce platform for a paying client (NestJS, PostgreSQL, Flutter and Next.js; 125 API operations, 800+ automated tests), a booking server that sells the last seat once under 200 simultaneous buyers, and six released Windows tools for developers in .NET. Focused on API design, data integrity, asynchronous processing and security.",
-      ar: "مهندس أنظمة خلفية وخريج هندسة ذكاء اصطناعي. بنى Belle Biens، منصة تجارة لعميل حقيقي (NestJS وPostgreSQL وFlutter وNext.js؛ 125 عملية API وأكثر من 800 اختبار آلي)، وخادم حجز يبيع المقعد الأخير مرة واحدة أمام 200 مشترٍ متزامن، وستة تطبيقات ويندوز للمطوّرين (.NET) منشورة للعموم. يركّز على تصميم الواجهات البرمجية، وسلامة البيانات، والمعالجة غير المتزامنة، والأمان.",
+      ar: "مهندس أنظمة خلفية وخريج هندسة ذكاء اصطناعي. بنيت Belle Biens، منصة تجارة لعميل حقيقي (NestJS وPostgreSQL وFlutter وNext.js؛ 125 عملية API وأكثر من 800 اختبار آلي)، وخادم حجز يبيع المقعد الأخير مرة واحدة أمام 200 مشترٍ متزامن، وستة تطبيقات ويندوز للمطوّرين (.NET) منشورة للعموم. ركّزت على تصميم الواجهات البرمجية، وسلامة البيانات، والمعالجة غير المتزامنة، والأمان.",
     },
   } satisfies Record<CvVariant, L>,
   about: [

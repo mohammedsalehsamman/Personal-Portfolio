@@ -33,7 +33,7 @@ export function Nav({ lang }: { lang: Locale }) {
   const link = "relative py-1 text-sm text-fg/70 transition-colors hover:text-fg after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left rtl:after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:after:scale-x-100";
 
   return (
-    <header ref={bar} className="fixed inset-x-0 top-0 z-50">
+    <header ref={bar} className="pointer-events-none fixed inset-x-0 top-0 z-50 before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-28 before:bg-gradient-to-b before:from-bg before:via-bg/80 before:to-transparent *:pointer-events-auto">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8" aria-label="Primary">
         <TransitionLink href={`/${lang}`} className="font-display text-xl font-bold tracking-tight" data-magnetic dir="ltr">
           MS<span className="text-accent">.</span>
