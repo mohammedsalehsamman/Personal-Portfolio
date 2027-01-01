@@ -50,7 +50,7 @@ export function Nav({ lang }: { lang: Locale }) {
           </TransitionLink>
           <span className="h-4 w-px bg-white/15" aria-hidden />
           {/* Plain anchor: a language switch is a full document change (lang/dir, fonts). */}
-          <a href={switchHref} hrefLang={other} lang={other} aria-label={ui.nav.switchLabel[lang]} className={`${link} font-medium text-accent`}>
+          <a href={switchHref} hrefLang={other} lang={other} className={`${link} font-medium text-accent`}>
             {ui.nav.switchTo[lang]}
           </a>
         </div>

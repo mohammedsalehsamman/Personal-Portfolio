@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { ui } from "@/content/ui";
 import type { Locale, ProjectImage, ProjectVideo } from "@/content/types";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -23,15 +24,19 @@ export function HeroReel({ items, lang }: { items: ReelItem[]; lang: Locale }) {
   const running = choice ?? !reduced;
   const [held, setHeld] = useState(false);
   const [seen, setSeen] = useState(true);
-  // pictures after the first one are fetched when the page has settled
+  // the first film, and every picture after the first one, are fetched when the page has settled
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const id = setTimeout(() => setReady(true), 1200);
+    let id: ReturnType<typeof setTimeout>;
+    const settle = () => (id = setTimeout(() => setReady(true), 1200));
+    if (document.readyState === "complete") settle();
+    else window.addEventListener("load", settle, { once: true });
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.25 });
     if (root.current) io.observe(root.current);
     return () => {
       clearTimeout(id);
+      window.removeEventListener("load", settle);
       io.disconnect();
     };
   }, []);
@@ -46,6 +51,7 @@ export function HeroReel({ items, lang }: { items: ReelItem[]; lang: Locale }) {
   }, [moving, active, items.length]);
 
   const current = items[active];
+  if (items[0].video) preload(items[0].video.poster, { as: "image", fetchPriority: "high" });
   return (
     <div
       ref={root}
@@ -62,7 +68,7 @@ export function HeroReel({ items, lang }: { items: ReelItem[]; lang: Locale }) {
             if (!on && !ready) return null;
             return (
               <div key={item.slug} className={`reel-slide ${on ? "is-on" : ""}`} aria-hidden={!on}>
-                <Slide item={item} active={on} first={i === 0} moving={running && seen} />
+                <Slide item={item} active={on} first={i === 0} moving={running && seen && ready} />
               </div>
             );
           })}

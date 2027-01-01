@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { ui } from "@/content/ui";
 import type { Locale, ProjectVideo } from "@/content/types";
 
 /**
- * A short silent film. It loads and plays only while it is on screen, stops when the page is hidden,
+ * A short silent film. Its poster loads when it comes near the screen (`eager`: with the page), the film itself
+ * loads and plays only while it is on screen, stops when the page is hidden,
  * and with reduced motion it waits for the visitor to press play.
  */
-export function LoopVideo({ video, lang, className = "", fit = "cover", button = true }: { video: ProjectVideo; lang: Locale; className?: string; fit?: "cover" | "contain"; button?: boolean }) {
+export function LoopVideo({ video, lang, className = "", fit = "cover", button = true, eager = false }: { video: ProjectVideo; lang: Locale; className?: string; fit?: "cover" | "contain"; button?: boolean; eager?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(eager);
+  if (eager) preload(video.poster, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const el = ref.current;
@@ -25,8 +29,18 @@ export function LoopVideo({ video, lang, className = "", fit = "cover", button =
       { threshold: 0.35 },
     );
     io.observe(el);
+    const ahead = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        ahead.disconnect();
+      },
+      { rootMargin: "900px 0px" },
+    );
+    ahead.observe(el);
     return () => {
       io.disconnect();
+      ahead.disconnect();
       el.pause();
     };
   }, []);
@@ -44,7 +58,7 @@ export function LoopVideo({ video, lang, className = "", fit = "cover", button =
       <video
         ref={ref}
         src={video.src}
-        poster={video.poster}
+        poster={near ? video.poster : undefined}
         aria-label={video.alt[lang]}
         muted
         loop

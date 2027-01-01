@@ -19,7 +19,6 @@ export const ui = {
     about: { en: "About", ar: "نبذة" },
     contact: { en: "Contact", ar: "تواصل" },
     switchTo: { en: "عربي", ar: "English" },
-    switchLabel: { en: "Switch to Arabic", ar: "التبديل إلى الإنجليزية" },
   },
   hero: {
     eyebrow: { en: "Damascus · Open to AI & backend roles", ar: "دمشق · متاح لوظائف الذكاء الاصطناعي والأنظمة الخلفية" },

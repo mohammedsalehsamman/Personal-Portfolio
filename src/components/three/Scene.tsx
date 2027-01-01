@@ -127,14 +127,31 @@ const colorsA = palettes.map((p) => new THREE.Color(p[0]));
 const colorsB = palettes.map((p) => new THREE.Color(p[1]));
 const colorsC = palettes.map((p) => new THREE.Color(p[2]));
 
-function Particles({ count }: { count: number }) {
+/** The point clouds, calculated one per task so the page keeps answering to scrolling and taps meanwhile. */
+function useShapes(count: number) {
+  const [shapes, setShapes] = useState<Float32Array[] | null>(null);
+  useEffect(() => {
+    let id: ReturnType<typeof setTimeout>;
+    const made: Float32Array[] = [];
+    const next = () => {
+      made.push(generators[made.length](count));
+      if (made.length < generators.length) id = setTimeout(next, 16);
+      else setShapes(made);
+    };
+    id = setTimeout(next, 16);
+    return () => clearTimeout(id);
+  }, [count]);
+  return shapes;
+}
+
+function Particles({ shapes }: { shapes: Float32Array[] }) {
   const group = useRef<THREE.Group>(null);
   const points = useRef<THREE.Points>(null);
   const live = useRef({ morph: 0, offset: 0, dim: 0, y: 0, mouse: new THREE.Vector3(99, 99, 0), strength: 0 });
 
   const geometry = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    const shapes = generators.map((gen) => gen(count));
+    const count = shapes[0].length / 3;
     g.setAttribute("position", new THREE.BufferAttribute(shapes[0], 3));
     for (let k = 1; k < SHAPES.length; k++) g.setAttribute(`aP${k}`, new THREE.BufferAttribute(shapes[k], 3));
     const rand = new Float32Array(count);
@@ -143,7 +160,7 @@ function Particles({ count }: { count: number }) {
     g.setAttribute("aRand", new THREE.BufferAttribute(rand, 1));
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 12);
     return g;
-  }, [count]);
+  }, [shapes]);
 
   const material = useMemo(
     () =>
@@ -276,6 +293,7 @@ export default function Scene() {
   // Client-only component (loaded with ssr:false), so the device can be probed on first render.
   const [tier, setTier] = useState<Tier>(detectTier);
   const high = tier === "high";
+  const shapes = useShapes(high ? 26000 : 11000);
 
   return (
     <Canvas
@@ -287,7 +305,7 @@ export default function Scene() {
       aria-hidden
     >
       <PerformanceMonitor onDecline={() => setTier("low")} />
-      <Particles key={tier} count={high ? 26000 : 11000} />
+      {shapes && <Particles key={shapes[0].length} shapes={shapes} />}
       <Stars count={high ? 1000 : 400} />
     </Canvas>
   );

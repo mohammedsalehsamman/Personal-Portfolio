@@ -102,7 +102,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
       {p.video && (
         <section className="container-x pb-16">
           <div style={{ aspectRatio: p.video.ratio }} className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
-            <LoopVideo video={p.video} lang={lang} />
+            <LoopVideo video={p.video} lang={lang} eager />
           </div>
         </section>
       )}

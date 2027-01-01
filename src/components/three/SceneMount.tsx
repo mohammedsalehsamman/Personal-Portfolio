@@ -22,16 +22,22 @@ export function SceneMount() {
   useEffect(() => {
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saveData) return;
+    // Phones draw the particles very faintly, and their processors need the first seconds for the page itself.
+    const wait = window.matchMedia("(pointer: coarse)").matches ? 4000 : 0;
+    let timer: ReturnType<typeof setTimeout>;
     let id = 0;
-    const idle = () => {
-      id = "requestIdleCallback" in window ? window.requestIdleCallback(() => setLoad(true), { timeout: 2500 }) : Number(setTimeout(() => setLoad(true), 600));
+    const settle = () => {
+      timer = setTimeout(() => {
+        if ("requestIdleCallback" in window) id = window.requestIdleCallback(() => setLoad(true), { timeout: 2500 });
+        else setLoad(true);
+      }, wait);
     };
-    if (document.readyState === "complete") idle();
-    else window.addEventListener("load", idle, { once: true });
+    if (document.readyState === "complete") settle();
+    else window.addEventListener("load", settle, { once: true });
     return () => {
-      window.removeEventListener("load", idle);
-      if ("cancelIdleCallback" in window) window.cancelIdleCallback(id);
-      clearTimeout(id);
+      window.removeEventListener("load", settle);
+      clearTimeout(timer);
+      if (id) window.cancelIdleCallback(id);
     };
   }, []);
 
