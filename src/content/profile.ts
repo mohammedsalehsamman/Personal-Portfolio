@@ -6,12 +6,15 @@ export const profile = {
   shortName: { en: "Mohammed Samman", ar: "محمد سمان" } satisfies L,
   /** Every spelling in use, for structured data. */
   aliases: ["Mohammed Samman", "محمد سمان", "محمد صالح سمّان", "محمد صالح سمان"],
+  /** The Instagram user name. Shown as text on /about and in Contact, so a search for it finds this site. */
+  handle: "mohammedsamman_",
   location: { en: "Damascus, Syria", ar: "دمشق، سوريا" } satisfies L,
   email: "contact@mohammedsamman.com",
   phone: "+963 985 911 577",
   links: {
     portfolio: "https://mohammedsamman.com",
     github: "https://github.com/mohammedsalehsamman",
+    instagram: "https://www.instagram.com/mohammedsamman_/",
   },
   headline: {
     ai: {

@@ -28,7 +28,7 @@ const SLIDES = args.includes("--slides");
 const only = new Set(args.filter((a) => !a.startsWith("--")));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /** Same rule as src/components/ui/Bidi.tsx: a Latin name inside Arabic keeps its own order. */
-const LATIN_RUN = /(\.?[A-Za-z0-9](?:(?:(?!: \d)[^\u0600-\u06FF\n«»()؛])*[A-Za-z0-9%+#])?)/g;
+const LATIN_RUN = /([.@]?[A-Za-z0-9](?:(?:(?!: \d)[^\u0600-\u06FF\n«»()؛])*[A-Za-z0-9%+#_])?)/g;
 const txt = (s, lang) =>
   lang !== "ar"
     ? esc(s)

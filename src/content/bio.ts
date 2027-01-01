@@ -8,8 +8,8 @@ import type { L } from "./types";
 export const bio = {
   title: { en: "Who is Mohammed Samman?", ar: "من هو محمد سمان؟" },
   description: {
-    en: "Mohammed Samman (Mohammed Saleh Samman) is an AI and backend engineer in Damascus, Syria, the developer of MSS Airlines and the MSS Developer Suite. Work, studies and contact.",
-    ar: "محمد سمان (محمد صالح سمّان) مهندس ذكاء اصطناعي وأنظمة خلفية في دمشق، سوريا، ومطوّر MSS Airlines وحزمة MSS للمطوّرين. أعماله ودراسته وطرق التواصل معه.",
+    en: "Mohammed Samman (Mohammed Saleh Samman) is an AI and backend engineer in Damascus, Syria, the developer of MSS Airlines and the MSS Developer Suite. Instagram: @mohammedsamman_",
+    ar: "محمد سمان (محمد صالح سمّان) مهندس ذكاء اصطناعي وأنظمة خلفية في دمشق، سوريا، ومطوّر MSS Airlines وحزمة MSS للمطوّرين. حسابه على إنستغرام: \u200E@mohammedsamman_\u200E",
   },
   lead: {
     en: "Mohammed Saleh Samman, also known as Mohammed Samman, is an AI and backend engineer in Damascus, Syria. Recent work includes Belle Biens, a commerce platform for a client, MSS Airlines, a booking platform for an invented airline, and six free Windows apps for developers.",
@@ -49,6 +49,13 @@ export const bio = {
       },
     },
   ],
+  accounts: {
+    q: { en: "What is Mohammed Samman's Instagram account?", ar: "ما حساب محمد سمان على إنستغرام؟" },
+    a: {
+      en: "On Instagram it is @mohammedsamman_, and on GitHub mohammedsalehsamman. The official website is mohammedsamman.com.",
+      ar: "حسابه على إنستغرام (Instagram) هو @mohammedsamman_، وعلى GitHub هو mohammedsalehsamman. وموقعه الرسمي mohammedsamman.com.",
+    },
+  },
   contact: {
     q: { en: "How can I reach Mohammed Samman?", ar: "كيف أتواصل مع محمد سمان؟" },
     a: {

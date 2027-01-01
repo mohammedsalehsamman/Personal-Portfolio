@@ -13,7 +13,7 @@ const person = {
   "@type": "Person",
   "@id": personId,
   name: profile.name.en,
-  alternateName: profile.aliases,
+  alternateName: [...profile.aliases, profile.handle],
   givenName: "Mohammed",
   familyName: "Samman",
   description: bio.lead.en,
@@ -24,7 +24,7 @@ const person = {
   alumniOf: { "@type": "CollegeOrUniversity", name: "Alsham Private University" },
   mainEntityOfPage: abs("/en/about"),
   knowsLanguage: ["ar", "en"],
-  sameAs: [profile.links.github],
+  sameAs: [profile.links.github, profile.links.instagram],
   knowsAbout: ["Backend Engineering", "Django", "NestJS", "PostgreSQL", ".NET", "Machine Learning", "NLP", "WebGL"],
 };
 

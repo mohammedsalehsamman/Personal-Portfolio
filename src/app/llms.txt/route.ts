@@ -24,7 +24,7 @@ Every page exists in English (/en) and Arabic (/ar). Numbers on a project page s
 
 - [${bio.title.en}](${SITE_URL}/en/about)
 - [${bio.title.ar}](${SITE_URL}/ar/about)
-${bio.answers.map(({ q, a }) => `- ${q.en} ${a.en}`).join("\n")}
+${[...bio.answers, bio.accounts].map(({ q, a }) => `- ${q.en} ${a.en}`).join("\n")}
 
 ## Services
 
@@ -38,6 +38,7 @@ ${sections.join("\n\n")}
 
 - Email: ${profile.email}
 - GitHub: ${profile.links.github}
+- Instagram: ${profile.links.instagram}
 - CV (PDF): ${SITE_URL}/cv/Mohammed_Saleh_Samman_CV_Backend_Engineer.pdf
 `;
   return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8" } });

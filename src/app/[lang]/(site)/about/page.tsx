@@ -92,7 +92,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      {bio.answers.map(({ q, a }) => (
+      {[...bio.answers, bio.accounts].map(({ q, a }) => (
         <section key={q.en} className={row}>
           <h2 className={question}>{t(q[lang])}</h2>
           <p className={answer}>{t(a[lang])}</p>
@@ -117,6 +117,11 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <li>
               <a href={profile.links.github} target="_blank" rel="noopener me" className="link-muted group">
                 GitHub <Arrow external />
+              </a>
+            </li>
+            <li>
+              <a href={profile.links.instagram} target="_blank" rel="noopener me" className="link-muted group">
+                Instagram <Arrow external />
               </a>
             </li>
           </ul>

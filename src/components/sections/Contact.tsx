@@ -27,7 +27,7 @@ export function Contact({ lang }: { lang: Locale }) {
           <CopyEmail email={profile.email} label={ui.contact.copy[lang]} done={ui.contact.copied[lang]} />
         </div>
 
-        <div className="mt-12 grid gap-10 border-t border-white/10 pt-8 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-10 border-t border-white/10 pt-8 md:grid-cols-2">
           <div data-reveal>
             <p className="eyebrow">{ui.cv.title[lang]}</p>
             <ul className="mt-5 grid grid-cols-2 gap-3">
@@ -49,6 +49,11 @@ export function Contact({ lang }: { lang: Locale }) {
               <li>
                 <a href={profile.links.github} target="_blank" rel="noopener me" className="link-muted group">
                   GitHub <Arrow external />
+                </a>
+              </li>
+              <li>
+                <a href={profile.links.instagram} target="_blank" rel="noopener me" className="link-muted group flex-wrap">
+                  Instagram <bdi dir="ltr">@{profile.handle}</bdi> <Arrow external />
                 </a>
               </li>
               <li>
