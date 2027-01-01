@@ -6,6 +6,7 @@
 //   mostaql.png                         1600x1200  the same in Arabic
 //   fiverr.png                          1280x769   Fiverr gig image
 // Usage: node scripts/make-covers.mjs [slug ...]
+//        node scripts/make-covers.mjs --slides [slug ...]   the carousel as pictures for Instagram: covers/slides-<lang>/01.jpg (1080x1350)
 //        node scripts/make-covers.mjs --og [slug ...]   share images of the site: public/og/<slug>.<lang>.jpg (and home)
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -22,6 +23,7 @@ const SITE_HOST = new URL(SITE).host;
 
 const args = process.argv.slice(2);
 const OG = args.includes("--og");
+const SLIDES = args.includes("--slides");
 const only = new Set(args.filter((a) => !a.startsWith("--")));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /** Same rule as src/components/ui/Bidi.tsx: a Latin name inside Arabic keeps its own order. */
@@ -96,6 +98,12 @@ const browserFrame = (shot, host, style = "") =>
 const phoneFrame = (shot, style = "") => `<div class="phone" style="background-image:url('${shot.url}');${style}"></div>`;
 const plainFrame = (shot, style = "") => `<div class="plain" style="background-image:url('${shot.url}');${style}"></div>`;
 const tallFrame = (shot, style = "") => `<div class="tall" style="background-image:url('${shot.url}');aspect-ratio:${shot.ratio};${style}"></div>`;
+/** The largest box of the picture's own shape inside w x h, so no empty bars appear around it. */
+const fitBox = (shot, w, h) => {
+  const [a, b = 1] = String(shot.ratio).split("/").map(Number);
+  const width = Math.round(Math.min(w, (h * a) / b));
+  return `width:${width}px;aspect-ratio:${shot.ratio}`;
+};
 const anyFrame = (shot, host, w) =>
   shot.tall ? tallFrame(shot, `width:${Math.round(w * 0.45)}px`) : shot.frame === "phone" ? phoneFrame(shot, `width:${Math.round(w * 0.42)}px`) : shot.frame === "plain" ? plainFrame(shot, `width:${w}px;aspect-ratio:${shot.ratio}`) : browserFrame(shot, host, `width:${w}px`);
 
@@ -178,7 +186,7 @@ function carousel(p, shots, lang, host) {
     ...shots.slice(0, 6).map(
       (s, i) => `<section class="slide"><div style="padding:80px 80px 0"><p class="eyebrow"><span dir="ltr">${String(i + 1).padStart(2, "0")}</span><i></i><span>${txt(p.name[lang], lang)}</span></p>
       <p class="display" style="font-size:52px;margin-top:26px;line-height:1.15">${txt(s.alt[lang], lang)}</p></div>
-      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:30px 60px 60px">${s.frame === "phone" ? phoneFrame(s, "height:900px") : s.tall ? tallFrame(s, "height:860px") : s.frame === "plain" ? plainFrame(s, "width:960px;height:860px") : browserFrame(s, host, "width:960px")}</div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:30px 60px 60px">${s.frame === "phone" ? phoneFrame(s, "height:900px") : s.tall ? tallFrame(s, "height:860px") : s.frame === "plain" ? plainFrame(s, fitBox(s, 960, 860)) : browserFrame(s, host, "width:960px")}</div>
       ${footer(lang, 80)}</section>`,
     ),
     `<section class="slide"><div style="padding:90px 80px;display:flex;flex-direction:column;gap:46px;flex:1">
@@ -186,7 +194,7 @@ function carousel(p, shots, lang, host) {
       <div class="chips">${p.stack.map((s) => `<span class="chip" style="font-size:26px;padding:12px 24px">${esc(s)}</span>`).join("")}</div>
       ${p.metrics.length ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">${p.metrics.slice(0, 4).map((m) => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label[lang])}</span></div>`).join("")}</div>` : ""}
       <div style="margin-top:auto"><p class="display" style="font-size:64px">${L("Need something like this?", "تحتاج شيئاً مشابهاً؟")}</p>
-      <p class="tag" style="font-size:30px;margin-top:20px">${L("Full write-up and screens:", "التفاصيل الكاملة واللقطات:")} <span dir="ltr" style="color:var(--accent)">${esc(pageUrl)}</span></p></div>
+      <p class="tag" style="font-size:30px;margin-top:20px">${L("Full write-up and screens:", "التفاصيل الكاملة واللقطات:")} <span dir="ltr" style="display:block;white-space:nowrap;color:var(--accent)">${esc(pageUrl)}</span></p></div>
     </div>${footer(lang, 80)}</section>`,
   ];
   return page(lang, 1080, 1350, slides.join(""));
@@ -238,7 +246,10 @@ async function render(jobs) {
       await pg.setViewportSize({ width: job.w, height: job.h });
       await pg.goto(pathToFileURL(job.file).href, { waitUntil: "networkidle" });
       await pg.evaluate(() => document.fonts.ready);
-      if (job.to.endsWith(".pdf")) await pg.pdf({ path: job.to, width: `${job.w}px`, height: `${job.h}px`, printBackground: true });
+      if (job.slides) {
+        const slides = await pg.locator(".slide").all();
+        for (const [i, slide] of slides.entries()) await slide.screenshot({ path: path.join(job.to, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 90 });
+      } else if (job.to.endsWith(".pdf")) await pg.pdf({ path: job.to, width: `${job.w}px`, height: `${job.h}px`, printBackground: true });
       else await pg.screenshot({ path: job.to, ...(job.to.endsWith(".jpg") ? { type: "jpeg", quality: 84 } : {}) });
       await pg.close();
     }
@@ -280,6 +291,16 @@ try {
       const host = p.live ? new URL(p.live).host : p.slug;
       const out = path.join(KIT, p.slug, "covers");
       await mkdir(out, { recursive: true });
+      if (SLIDES) {
+        for (const [lang, shots] of [["en", en], ["ar", ar]]) {
+          const to = path.join(out, `slides-${lang}`);
+          await rm(to, { recursive: true, force: true });
+          await mkdir(to, { recursive: true });
+          jobs.push({ html: carousel(p, shots, lang, host), to, w: 1080, h: 1350, slides: true });
+        }
+        report.push(`ok   ${p.slug}: slides in both languages`);
+        continue;
+      }
       const add = (name, html, w, h) => jobs.push({ html, to: path.join(out, name), w, h });
       add("linkedin-en.png", square(p, en, "en", host), 1200, 1200);
       add("linkedin-ar.png", square(p, ar, "ar", host), 1200, 1200);
