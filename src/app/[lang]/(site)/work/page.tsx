@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work">): P
       type: "website",
       locale: lang === "ar" ? "ar_SY" : "en_US",
       url: `/${lang}/work`,
-      siteName: profile.name[lang],
+      siteName: profile.shortName[lang],
       images: [ogImage("home", lang, profile.name)],
     },
   };

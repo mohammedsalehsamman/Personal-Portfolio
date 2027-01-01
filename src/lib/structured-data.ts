@@ -1,3 +1,4 @@
+import { bio } from "@/content/bio";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
@@ -11,12 +12,17 @@ const person = {
   "@type": "Person",
   "@id": personId,
   name: profile.name.en,
-  alternateName: [profile.name.ar, "Mohammed Samman", "محمد سمان"],
+  alternateName: profile.aliases,
+  givenName: "Mohammed",
+  familyName: "Samman",
+  description: bio.lead.en,
   jobTitle: profile.role.en,
   email: `mailto:${profile.email}`,
   url: SITE_URL,
   address: { "@type": "PostalAddress", addressLocality: "Damascus", addressCountry: "SY" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Alsham Private University" },
+  mainEntityOfPage: abs("/en/about"),
+  knowsLanguage: ["ar", "en"],
   sameAs: [profile.links.github, profile.links.linkedin],
   knowsAbout: ["Backend Engineering", "Django", "NestJS", "PostgreSQL", ".NET", "Machine Learning", "NLP", "WebGL"],
 };
@@ -25,8 +31,17 @@ export const homeData = (lang: Locale) => ({
   "@context": "https://schema.org",
   "@graph": [
     person,
-    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: abs(`/${lang}`), name: profile.name[lang], description: profile.metaDescription[lang], inLanguage: lang, publisher: { "@id": personId } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: abs(`/${lang}`), name: profile.shortName[lang], alternateName: [profile.name[lang], "mohammedsamman.com"], description: profile.metaDescription[lang], inLanguage: lang, publisher: { "@id": personId } },
   ],
+});
+
+export const aboutData = (lang: Locale) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: bio.title[lang],
+  url: abs(`/${lang}/about`),
+  inLanguage: lang,
+  mainEntity: { ...person, description: bio.lead[lang] },
 });
 
 const list = (lang: Locale) =>

@@ -42,7 +42,7 @@ export function Nav({ lang }: { lang: Locale }) {
           <TransitionLink href={`/${lang}/work`} className={link} aria-current={pathname === `/${lang}/work` ? "page" : undefined}>
             {ui.nav.work[lang]}
           </TransitionLink>
-          <TransitionLink href={`/${lang}#about`} className={`${link} hidden sm:block`}>
+          <TransitionLink href={`/${lang}/about`} className={`${link} hidden sm:block`} aria-current={pathname === `/${lang}/about` ? "page" : undefined}>
             {ui.nav.about[lang]}
           </TransitionLink>
           <TransitionLink href={`/${lang}#contact`} className={link}>

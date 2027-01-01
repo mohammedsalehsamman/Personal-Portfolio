@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
       type: "profile",
       locale: lang === "ar" ? "ar_SY" : "en_US",
       url: `/${lang}`,
-      siteName: profile.name[lang],
+      siteName: profile.shortName[lang],
       images: [ogImage("home", lang, profile.name)],
     },
   };

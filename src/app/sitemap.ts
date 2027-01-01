@@ -4,7 +4,7 @@ import { locales } from "@/content/types";
 import { imageSrc, SITE_URL, workPageSlugs } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/work", ...workPageSlugs.map((s) => `/work/${s}`)];
+  const paths = ["", "/about", "/work", ...workPageSlugs.map((s) => `/work/${s}`)];
   return paths.flatMap((path) =>
     locales.map((lang) => {
       const project = projects.find((p) => path === `/work/${p.slug}`);

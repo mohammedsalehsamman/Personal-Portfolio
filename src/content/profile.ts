@@ -2,6 +2,10 @@ import type { CvVariant, L, SkillGroup } from "./types";
 
 export const profile = {
   name: { en: "Mohammed Saleh Samman", ar: "محمد صالح سمّان" } satisfies L,
+  /** The name as people type it into a search box: page titles and /about use it. */
+  shortName: { en: "Mohammed Samman", ar: "محمد سمان" } satisfies L,
+  /** Every spelling in use, for structured data. */
+  aliases: ["Mohammed Samman", "محمد سمان", "محمد صالح سمّان", "محمد صالح سمان"],
   location: { en: "Damascus, Syria", ar: "دمشق، سوريا" } satisfies L,
   email: "contact@mohammedsamman.com",
   phone: "+963 985 911 577",
@@ -27,8 +31,8 @@ export const profile = {
   } satisfies L,
   /** One or two plain sentences for search results and link previews. */
   metaDescription: {
-    en: "Backend and AI engineer in Damascus. Commerce and airline booking platforms, six free Windows tools for developers, trading research, and 3D films for the web.",
-    ar: "مهندس أنظمة خلفية وذكاء اصطناعي في دمشق. منصات تجارة وحجز طيران، وستة تطبيقات ويندوز مجانية للمطوّرين، وأبحاث تداول، وأفلام ثلاثية الأبعاد للويب.",
+    en: "Mohammed Saleh Samman, backend and AI engineer in Damascus. Commerce and airline booking platforms, six free Windows tools for developers, trading research, and 3D films for the web.",
+    ar: "محمد صالح سمّان، مهندس أنظمة خلفية وذكاء اصطناعي في دمشق. منصات تجارة وحجز طيران، وستة تطبيقات ويندوز مجانية للمطوّرين، وأبحاث تداول، وأفلام ثلاثية الأبعاد للويب.",
   } satisfies L,
   summary: {
     ai: {

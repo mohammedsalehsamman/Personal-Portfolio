@@ -1,4 +1,5 @@
 import { categories } from "@/content/types";
+import { bio } from "@/content/bio";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
@@ -12,9 +13,17 @@ export function GET() {
   });
   const text = `# ${profile.name.en} (${profile.name.ar})
 
-> ${profile.role.en} in Damascus, Syria. ${profile.metaDescription.en}
+> ${bio.lead.en}
+
+Other spellings of the name: ${profile.aliases.join(", ")}.
 
 Every page exists in English (/en) and Arabic (/ar). Numbers on a project page state how they were measured.
+
+## About
+
+- [${bio.title.en}](${SITE_URL}/en/about)
+- [${bio.title.ar}](${SITE_URL}/ar/about)
+${bio.answers.map(({ q, a }) => `- ${q.en} ${a.en}`).join("\n")}
 
 ${sections.join("\n\n")}
 

@@ -1,9 +1,11 @@
+import { bio } from "@/content/bio";
 import { profile, skills } from "@/content/profile";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { shapeIndex } from "@/lib/scene-state";
 import { bySlug, workHref } from "@/lib/site";
 import { Bidi } from "@/components/ui/Bidi";
+import { Arrow } from "@/components/ui/Frames";
 import { TransitionLink } from "@/components/site/TransitionLink";
 
 export function About({ lang }: { lang: Locale }) {
@@ -23,6 +25,11 @@ export function About({ lang }: { lang: Locale }) {
                 <Bidi text={para[lang]} lang={lang} />
               </p>
             ))}
+            <p data-reveal className="mt-7">
+              <TransitionLink href={`/${lang}/about`} className="link-accent group text-sm">
+                {bio.title[lang]} <Arrow />
+              </TransitionLink>
+            </p>
           </div>
           <dl className="grid content-end gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <div data-reveal className="border-t border-white/10 pt-4">

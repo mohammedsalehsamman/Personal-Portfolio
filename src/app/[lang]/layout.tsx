@@ -23,14 +23,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const title = `${profile.name[lang]} — ${profile.role[lang]}`;
+  const title = `${profile.shortName[lang]} — ${profile.role[lang]}`;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: `%s · ${profile.name[lang]}` },
+    title: { default: title, template: `%s · ${profile.shortName[lang]}` },
     description: profile.metaDescription[lang],
     authors: [{ name: profile.name.en, url: SITE_URL }],
     creator: profile.name.en,
-    openGraph: { siteName: profile.name[lang] },
+    openGraph: { siteName: profile.shortName[lang] },
     twitter: { card: "summary_large_image" },
   };
 }

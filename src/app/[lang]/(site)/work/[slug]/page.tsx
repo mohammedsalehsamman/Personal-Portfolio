@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
       type: "article",
       locale: lang === "ar" ? "ar_SY" : "en_US",
       url: `/${lang}/work/${slug}`,
-      siteName: profile.name[lang],
+      siteName: profile.shortName[lang],
       images: [ogImage(slug, lang, p.name)],
     },
   };
