@@ -137,7 +137,7 @@ export const projects: Project[] = [
       { value: "2", label: { en: "languages, with real RTL", ar: "لغتان مع دعم RTL كامل" } },
       { value: "0", label: { en: "accounts needed", ar: "حسابات مطلوبة" }, note: { en: "The apps work on your computer. Each product page says exactly when an app uses the network.", ar: "تعمل التطبيقات على جهازك. وتذكر صفحة كل منتج بدقة متى يستخدم الشبكة." } },
     ],
-    links: [{ label: { en: "All downloads", ar: "كل التنزيلات" }, href: "https://mss.mohammedsamman.com/en/downloads", hrefAr: "https://mss.mohammedsamman.com/ar/downloads" }],
+    links: [{ label: { en: "All downloads", ar: "كل التنزيلات" }, href: "https://mss.mohammedsamman.com/en/downloads/", hrefAr: "https://mss.mohammedsamman.com/ar/downloads/" }],
     images: [
       { src: "/work/mss-hub/home.en.webp", srcAr: "/work/mss-hub/home.ar.webp", frame: "browser", alt: { en: "MSS Hub, the home of the suite", ar: "MSS Hub، موقع الحزمة" } },
       { src: "/work/tracelab/waterfall.en.webp", srcAr: "/work/tracelab/waterfall.ar.webp", frame: "plain", alt: { en: "TraceLab: one request over four services", ar: "TraceLab: طلب واحد عبر أربع خدمات" } },
@@ -327,7 +327,7 @@ export const projects: Project[] = [
   {
     slug: "keyflow",
     categories: ["tools"],
-    live: "https://mss.mohammedsamman.com/en/products/keyflow",
+    live: "https://mss.mohammedsamman.com/en/products/keyflow/",
     privateSource: true,
     name: { en: "MSS KeyFlow", ar: "MSS KeyFlow" },
     tagline: {
@@ -359,7 +359,7 @@ export const projects: Project[] = [
   {
     slug: "devdock",
     categories: ["tools"],
-    live: "https://mss.mohammedsamman.com/en/products/devdock",
+    live: "https://mss.mohammedsamman.com/en/products/devdock/",
     privateSource: true,
     name: { en: "MSS DevDock", ar: "MSS DevDock" },
     tagline: {
@@ -392,7 +392,7 @@ export const projects: Project[] = [
   {
     slug: "tracelab",
     categories: ["tools"],
-    live: "https://mss.mohammedsamman.com/en/products/tracelab",
+    live: "https://mss.mohammedsamman.com/en/products/tracelab/",
     privateSource: true,
     name: { en: "MSS TraceLab", ar: "MSS TraceLab" },
     tagline: {
@@ -425,7 +425,7 @@ export const projects: Project[] = [
   {
     slug: "datalens",
     categories: ["tools"],
-    live: "https://mss.mohammedsamman.com/en/products/datalens",
+    live: "https://mss.mohammedsamman.com/en/products/datalens/",
     privateSource: true,
     name: { en: "MSS DataLens", ar: "MSS DataLens" },
     tagline: {
@@ -458,7 +458,7 @@ export const projects: Project[] = [
   {
     slug: "webaudit",
     categories: ["tools"],
-    live: "https://mss.mohammedsamman.com/en/products/webaudit",
+    live: "https://mss.mohammedsamman.com/en/products/webaudit/",
     privateSource: true,
     name: { en: "MSS WebAudit", ar: "MSS WebAudit" },
     tagline: {
@@ -491,7 +491,7 @@ export const projects: Project[] = [
   {
     slug: "repolens",
     categories: ["tools"],
-    live: "https://mss.mohammedsamman.com/en/products/repolens",
+    live: "https://mss.mohammedsamman.com/en/products/repolens/",
     privateSource: true,
     name: { en: "MSS RepoLens", ar: "MSS RepoLens" },
     tagline: {

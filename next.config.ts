@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // the address before mohammedsamman.com: every old link lands on the same page
+      { source: "/:path*", has: [{ type: "host", value: "mss--portfolio.vercel.app" }], destination: "https://mohammedsamman.com/:path*", permanent: true },
       // the card game and its score keeper are one product now
       { source: "/:lang(en|ar)/work/:slug(sheda-online|mor-scores)", destination: "/:lang/work/al-mawwar", permanent: true },
       // taken out until they are developed further, so not permanent
